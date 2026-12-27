@@ -11426,6 +11426,11 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
 #chat-del-msg { color: #b91c1c !important; min-height: 1.2em; }
 #chat-del-dialog div { display: flex; gap: .6rem; justify-content: center; }
 </style>
+<style id="chat-trash">
+.help-thread-row { display: flex; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.help-thread-row .help-thread-card { margin: 0; flex: 1; min-width: 0; }
+.help-thread-del { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 10px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 1.05rem; cursor: pointer; }
+</style>
 </head>
 <body>
     <div class="bg-stage" aria-hidden="true">
@@ -33066,11 +33071,12 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
             list.innerHTML = rows.length ? rows.map((th) => {
                 const last = (th.messages || []).filter((m) => m.kind !== 'ai').slice(-1)[0] || (th.messages || [])[th.messages.length - 1];
                 const doneTag = th.status === 'done' ? (lang === 'th' ? ' · เสร็จ' : lang === 'en' ? ' · done' : ' · 완료') : '';
-                return `<button type="button" class="help-thread-card" data-help-open="${helpEsc(th.id)}">
+                const trash = currentUser.role === 'director' ? `<button type="button" class="help-thread-del" data-help-del="${helpEsc(th.id)}" title="${lang === 'ko' ? '대화 삭제' : lang === 'en' ? 'Delete chat' : 'ลบแชท'}"><i class="ph ph-trash"></i></button>` : '';
+                return `<div class="help-thread-row">${trash}<button type="button" class="help-thread-card" data-help-open="${helpEsc(th.id)}">
                     <strong>${helpEsc(th.fromName || th.fromId)}${th.unreadForHead && th.status !== 'done' ? ' · ●' : ''}${doneTag}</strong>
-                    <div class="ht-meta">${helpEsc(th.fromRole || '')} · ${helpEsc(String(th.updatedAt || '').slice(0, 16).replace('T', ' '))}</div>
+                    <div class="ht-meta">${helpEsc(({ teacher: ['선생님','Teacher','คุณครู'], admin: ['관리자','Admin','แอดมิน'], accounting: ['회계','Accounting','บัญชี'] }[th.fromRole] || [])[lang === 'ko' ? 0 : lang === 'en' ? 1 : 2] || th.fromRole || '')} · ${helpEsc(String(th.updatedAt || '').slice(0, 16).replace('T', ' '))}</div>
                     <div class="ht-preview">${helpEsc(last?.text || '—')}</div>
-                </button>`;
+                </button></div>`;
             }).join('') : `<p class="empty-note">${t('helpEmptyInbox')}</p>`;
             list.querySelectorAll('[data-help-open]').forEach((btn) => {
                 btn.addEventListener('click', (e) => {
@@ -33203,14 +33209,19 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
         el('chat-del-msg').textContent = '';
         el('chat-del-pin').focus();
     };
-    el('help-inbox-delete').addEventListener('click', (e) => {
+    const ask = (e, id) => {
         e.preventDefault();
         e.stopPropagation();
-        if (currentUser?.role !== 'director' || !helpUi.inboxId) return;
-        threadId = helpUi.inboxId;
+        if (currentUser?.role !== 'director' || !id) return;
+        threadId = id;
         step = 1;
         dlg.showModal();
         paint();
+    };
+    el('help-inbox-delete').addEventListener('click', (e) => ask(e, helpUi.inboxId));
+    el('help-inbox-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-help-del]');
+        if (btn) ask(e, btn.dataset.helpDel);
     });
     el('chat-del-cancel').addEventListener('click', () => dlg.close());
     // keep clicks inside the dialog from closing the chat panel behind it
@@ -36830,11 +36841,13 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                 tickClock();
                 // Already open — keep in-progress checks; do NOT rebuild rows (innerHTML remount
                 // re-fires attendRowPop → list "bounces" 2–3× on softRefresh/sync while open)
-                if (modal.classList.contains('open')) {
+                if (modal.classList.contains('open') && modal._lang === lang) {
                     if (!modal._attendPresent) modal._attendPresent = presentMap;
                     return;
                 }
+                if (modal.classList.contains('open') && modal._attendPresent) Object.assign(presentMap, modal._attendPresent);
                 renderAttendRows(listEl, presentMap, true);
+                modal._lang = lang;
                 modal._attendPresent = presentMap;
                 const msg = document.getElementById('attend-modal-msg');
                 if (msg) msg.textContent = '';
@@ -38525,5 +38538,43 @@ document.addEventListener('click', (e) => {
 </script>
 
 
+<script>
+/* names saved in one language are shown in the language now in use */
+(() => {
+    const NAMES = [
+        ['태현 선생님', 'Teacher Taehyun', 'คุณครูแทฮยอน'],
+        ['은나 선생님', 'Teacher Eunna', 'คุณครูอึนนา'],
+        ['수아 선생님', 'Teacher Sua', 'คุณครูซูอา'],
+        ['솔 선생님', 'Teacher Sol', 'คุณครูโซล'],
+        ['새로이 선생님', 'Teacher Saeroi', 'คุณครูแซรอยด์']
+    ];
+    /* titles are replaced only when they are the whole label */
+    const TITLES = [['원장님', 'Director', 'ผู้อำนวยการ'], ['원장', 'Head', 'หัวหน้า'], ['관리자', 'Admin', 'แอดมิน'], ['선생님', 'Teacher', 'คุณครู']];
+    const SKIP = 'script,style,textarea,input,.lang-btn,[contenteditable="true"],option:not([value]),.help-bubble';
+    const col = () => ({ ko: 0, en: 1, th: 2 })[document.documentElement.lang] ?? 0;
+    const convert = (text, i) => {
+        let out = text;
+        for (const row of NAMES) for (const [j, name] of row.entries()) if (j !== i && out.includes(name)) out = out.split(name).join(row[i]);
+        const bare = out.trim();
+        const title = TITLES.find((row) => row.includes(bare));
+        return title && title[i] !== bare ? out.replace(bare, title[i]) : out;
+    };
+    const fix = (node) => {
+        if (node.nodeType === 3) {
+            const el = node.parentElement;
+            if (!el || (el.closest(SKIP) && !el.closest('.hb-meta'))) return;
+            const next = convert(node.nodeValue, col());
+            if (next !== node.nodeValue) node.nodeValue = next;
+        } else if (node.nodeType === 1) {
+            const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) fix(n);
+        }
+    };
+    new MutationObserver((list) => list.forEach((m) => (m.type === 'characterData' ? fix(m.target) : m.addedNodes.forEach(fix))))
+        .observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => fix(document.body)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    fix(document.body);
+})();
+</script>
 </body>
 </html>
