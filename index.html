@@ -11416,6 +11416,15 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
 .help-bubble.picking .help-react-btn { display: inline-block; font-size: 1.15rem; padding: .25rem .55rem; }
 .help-bubble { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 </style>
+<style id="chat-delete">
+#chat-del-dialog { border: 0; border-radius: 18px; padding: 1.4rem; width: min(22rem, calc(100vw - 2rem)); text-align: center; box-shadow: 0 30px 70px rgba(15,23,42,.35); }
+#chat-del-dialog::backdrop { background: rgba(15,23,42,.55); }
+#chat-del-dialog h3 { margin: 0 0 .5rem; color: #b91c1c; }
+#chat-del-dialog p { margin: 0 0 .7rem; color: #475569; font-size: .9rem; }
+#chat-del-dialog input { width: 100%; text-align: center; letter-spacing: .4em; font-size: 1.3rem; }
+#chat-del-msg { color: #b91c1c !important; min-height: 1.2em; }
+#chat-del-dialog div { display: flex; gap: .6rem; justify-content: center; }
+</style>
 </head>
 <body>
     <div class="bg-stage" aria-hidden="true">
@@ -11727,6 +11736,15 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
         </div>
     </div>
 
+    <dialog id="chat-del-dialog">
+    <form id="chat-del-form">
+        <h3 id="chat-del-title"></h3>
+        <p id="chat-del-sub"></p>
+        <input type="password" id="chat-del-pin" class="sched-text" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="••••">
+        <p id="chat-del-msg"></p>
+        <div><button type="button" class="soft-btn ghost" id="chat-del-cancel"></button><button type="submit" class="soft-btn" id="chat-del-ok"></button></div>
+    </form>
+</dialog>
     <div id="room-tt-reauth-modal" class="modal teach-shell">
         <div class="modal-box teach-pop is-urgent">
             <div class="teach-pop-decor" aria-hidden="true">
@@ -12406,6 +12424,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                     <button type="button" class="soft-btn ghost" id="help-inbox-back" style="font-size:.75rem;padding:.25rem .5rem">←</button>
                     <strong id="help-inbox-title" style="font-size:.88rem;flex:1;min-width:0"></strong>
                     <button type="button" class="soft-btn ghost" id="help-inbox-done" data-i18n="helpMarkDone" style="font-size:.72rem;padding:.25rem .55rem">ทำเครื่องหมายเสร็จ</button>
+                    <button type="button" class="soft-btn ghost" id="help-inbox-delete" style="display:none;font-size:.72rem;padding:.25rem .55rem;color:#b91c1c"></button>
                 </div>
                 <div class="help-msgs" id="help-inbox-msgs"></div>
                 <div class="help-compose">
@@ -22493,7 +22512,9 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
             const threads = [...threadMap.values()].sort((a, b) =>
                 String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
             );
-            const next = { threads };
+            // a deleted conversation must not come back from a device that still has it
+            const deleted = { ...(remote.deleted || {}), ...(local.deleted || {}) };
+            const next = { threads: threads.filter((th) => !deleted[th.id]), deleted };
             return { data: next, changed: JSON.stringify(local) !== JSON.stringify(next) };
         }
         function mergePartTimeData(localData, remoteData) {
@@ -33013,6 +33034,11 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                     saveHelpChats(store);
                 }
                 document.getElementById('help-inbox-title').textContent = th.fromName || th.fromId;
+                const delBtn = document.getElementById('help-inbox-delete');
+                if (delBtn) {
+                    delBtn.style.display = currentUser.role === 'director' ? '' : 'none';
+                    delBtn.textContent = lang === 'ko' ? '삭제' : lang === 'en' ? 'Delete' : 'ลบแชท';
+                }
                 if (doneBtn) {
                     doneBtn.style.display = th.status === 'done' ? 'none' : '';
                     doneBtn.textContent = t('helpMarkDone');
@@ -33159,6 +33185,56 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                 helpUi.inboxId = null;
                 renderHelpInbox();
             });
+            /* director: delete a conversation for both sides, confirmed with the PIN twice */
+(() => {
+    const dlg = document.getElementById('chat-del-dialog');
+    const el = (id) => document.getElementById(id);
+    const say = (ko, th, en) => (lang === 'ko' ? ko : lang === 'en' ? en : th);
+    let step = 1, threadId = null;
+    const paint = () => {
+        el('chat-del-title').textContent = say(`대화 삭제 · 확인 ${step}/2`, `ลบแชท · ยืนยันครั้งที่ ${step}/2`, `Delete chat · confirm ${step}/2`);
+        el('chat-del-sub').textContent = step === 1
+            ? say('상대방 화면에서도 삭제되며 되돌릴 수 없습니다. 비밀번호를 입력하세요.', 'จะหายไปทั้งฝั่งคู่สนทนาและฝั่งเรา กู้คืนไม่ได้ ใส่รหัสของคุณ', 'It disappears on both sides and cannot be undone. Enter your PIN.')
+            : say('비밀번호를 한 번 더 입력하면 삭제됩니다.', 'ใส่รหัสอีกครั้งเพื่อลบ', 'Enter your PIN again to delete.');
+        el('chat-del-ok').textContent = step === 1 ? say('다음', 'ต่อไป', 'Next') : say('삭제', 'ลบเลย', 'Delete');
+        el('chat-del-cancel').textContent = say('취소', 'ยกเลิก', 'Cancel');
+        el('chat-del-pin').value = '';
+        el('chat-del-msg').textContent = '';
+        el('chat-del-pin').focus();
+    };
+    el('help-inbox-delete').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentUser?.role !== 'director' || !helpUi.inboxId) return;
+        threadId = helpUi.inboxId;
+        step = 1;
+        dlg.showModal();
+        paint();
+    });
+    el('chat-del-cancel').addEventListener('click', () => dlg.close());
+    // keep clicks inside the dialog from closing the chat panel behind it
+    dlg.addEventListener('click', (e) => e.stopPropagation());
+    el('chat-del-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (currentUser?.role !== 'director') return dlg.close();
+        const entered = el('chat-del-pin').value.trim();
+        if (!entered || entered !== String(getPasswordForId(currentUser.id) || '')) {
+            step = 1;
+            paint();
+            el('chat-del-msg').textContent = t('pwWrongCurrent');
+            return;
+        }
+        if (step === 1) { step = 2; paint(); return; }
+        const store = loadHelpChats();
+        store.deleted = { ...(store.deleted || {}), [threadId]: new Date().toISOString() };
+        store.threads = store.threads.filter((th) => th.id !== threadId);
+        saveHelpChats(store);
+        dlg.close();
+        helpUi.inboxId = null;
+        renderHelpInbox();
+        updateHelpFabBadge();
+    });
+})();
             document.getElementById('help-inbox-done')?.addEventListener('click', (e) => {
                 e.preventDefault();
                 if (!currentUser || !helpCanInbox(currentUser) || !helpUi.inboxId) return;
@@ -38446,5 +38522,7 @@ document.addEventListener('click', (e) => {
     document.addEventListener('contextmenu', (e) => { if (e.target.closest?.('.help-bubble')) e.preventDefault(); });
 })();
 </script>
+
+
 </body>
 </html>
