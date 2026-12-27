@@ -11589,6 +11589,26 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
     html body #dash-shell .dash-header .header-actions button:not(.profile-btn):not(.logout-btn) { width: 32px; height: 32px; min-width: 0; min-height: 0; padding: 2px !important; }
 }
 @media (max-width: 860px) { html body #dash-shell .dash-header .dash-brand { height: auto !important; min-height: 0; margin: 0; padding-top: 0; padding-bottom: 0; } html body #dash-shell .dash-header .dash-logo { max-height: 36px !important; height: auto !important; } }
+
+/* review fixes */
+#login-form button:disabled, #device-form button:disabled { opacity: .55; cursor: wait; }
+.hk-pin:has(input.shake) .hk-cells { animation: shake .38s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .hk-motto, .hk-cells span.next, #login-form button::after { animation: none !important; } }
+@media (max-height: 640px) { html body #login-screen { padding-top: 5rem !important; } }
+@media (pointer: coarse) { .hk-scene [filter="url(#hkGrain)"] { display: none; } .hk-scene .hk-peak, .hk-scene .hk-pine { filter: none !important; } }
+.lite-fx .hk-scene [filter="url(#hkGrain)"] { display: none; }
+.lite-fx .hk-scene * { animation: none !important; filter: none !important; }
+html body .modal.open > * { max-height: calc(100dvh - 3rem) !important; overflow-y: auto; }
+html body #dash-shell .tab-panel[data-panel="rooms"].active { min-height: 0 !important; }
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+html body :is(button, a, input, select, textarea):focus-visible { outline: 3px solid #d9a62e; outline-offset: 2px; }
+@media (max-width: 860px) {
+    html body #dash-shell .dash-header .profile-wrap { position: relative; }
+    html body #dash-shell .dash-header .profile-edit-btn { display: inline-flex !important; align-items: center; justify-content: center; position: absolute; right: -6px; bottom: -6px; z-index: 5; width: 1.3rem !important; height: 1.3rem !important; min-width: 0; font-size: .75rem; margin: 0; }
+    html body #app-toast { bottom: calc(4.4rem + env(safe-area-inset-bottom)) !important; }
+    html body #help-fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)) !important; }
+    html body #dash-shell .dash-header #ko-header-tag-btn { display: inline-flex !important; max-width: 2.2rem; overflow: hidden; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -11635,8 +11655,8 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             <form id="device-form" class="hidden">
                 <label for="device-pass" class="label" data-i18n="password">비밀번호</label>
                 <input id="device-pass" class="pass-input mb-3" name="password" type="password" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password" required>
-                <p id="device-error" class="hidden mb-3 text-center text-sm font-semibold text-red-600" data-i18n="badPass"></p>
-                <p id="device-locked" class="hidden mb-3 text-center text-sm font-semibold text-red-600">ล็อก 24 ชั่วโมง · 24시간 잠금 · Locked for 24h</p>
+                <p id="device-error" role="alert" class="hidden mb-3 text-center text-sm font-semibold text-red-600" data-i18n="badPass"></p>
+                <p id="device-locked" role="alert" class="hidden mb-3 text-center text-sm font-semibold text-red-600">ล็อก 24 ชั่วโมง · 24시간 잠금 · Locked for 24h</p>
                 <button type="submit" class="enter-btn" data-i18n="enter">입장하기</button>
             </form>
             <form id="login-form" autocomplete="off">
@@ -11645,7 +11665,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                     <i class="ph ph-lock-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
                     <input id="passcode" class="pass-input" name="hongik-passcode" type="password" inputmode="numeric" maxlength="6" minlength="4" placeholder="••••" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" autofocus>
                 </div>
-                <p id="error-msg" class="hidden mb-3 text-center text-sm font-semibold text-red-600">
+                <p id="error-msg" role="alert" class="hidden mb-3 text-center text-sm font-semibold text-red-600">
                     <i class="ph ph-warning-circle mr-1"></i><span id="error-text"></span>
                 </p>
                 <button type="submit" class="enter-btn" data-i18n="enter">입장하기</button>
@@ -12012,13 +12032,13 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 <div>
                     <label class="sched-label" data-i18n="otSubject">วิชา / งาน</label>
                     <select id="ot-subject" class="sched-select">
-                        <option>ภาษาเกาหลี: พื้นฐาน</option><option>ภาษาเกาหลี: สนทนา</option><option>ภาษาเกาหลี: ติวสอบ TOPIK</option>
-                        <option>ภาษาอังกฤษ: สนทนา</option><option>ภาษาอังกฤษ: ธุรกิจ</option><option>ภาษาอังกฤษ: ติวสอบ TOEIC</option>
-                        <option>ภาษาไทย: สนทนา</option><option>ภาษาไทย: การอ่าน-เขียน</option><option>ภาษาไทย: ภาษาไทยธุรกิจ</option>
+                        <option value="ภาษาเกาหลี: พื้นฐาน">ภาษาเกาหลี: พื้นฐาน</option><option value="ภาษาเกาหลี: สนทนา">ภาษาเกาหลี: สนทนา</option><option value="ภาษาเกาหลี: ติวสอบ TOPIK">ภาษาเกาหลี: ติวสอบ TOPIK</option>
+                        <option value="ภาษาอังกฤษ: สนทนา">ภาษาอังกฤษ: สนทนา</option><option value="ภาษาอังกฤษ: ธุรกิจ">ภาษาอังกฤษ: ธุรกิจ</option><option value="ภาษาอังกฤษ: ติวสอบ TOEIC">ภาษาอังกฤษ: ติวสอบ TOEIC</option>
+                        <option value="ภาษาไทย: สนทนา">ภาษาไทย: สนทนา</option><option value="ภาษาไทย: การอ่าน-เขียน">ภาษาไทย: การอ่าน-เขียน</option><option value="ภาษาไทย: ภาษาไทยธุรกิจ">ภาษาไทย: ภาษาไทยธุรกิจ</option>
                     </select>
                 </div>
                 <div>
-                    <label class="sched-label">สถานที่สอน · 장소</label>
+                    <label class="sched-label">สถานที่สอน</label>
                     <select id="ot-place" class="sched-select">
                         <option value="site">ห้องสอนสดที่สถาบัน (฿300/ชม.)</option>
                         <option value="online">สอนออนไลน์ที่บ้าน (฿200/ชม.)</option>
@@ -14913,10 +14933,10 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 taehyunSig: '오늘도 좋은 하루 되세요, 선생님',
                 schoolInfoOpenAria: '학교 정보 보기',
                 schoolInfoTitle: 'Hongik GeeJ',
-                schoolInfoAka: '홍익지제이 · ฮงอิก จีเจ',
+                schoolInfoAka: '홍익지제이',
                 schoolInfoType: '한국어 교육 기관',
                 schoolInfoAddressLabel: '주소',
-                schoolInfoAddress: '182/6 หมู่ 10 ตำบลป่าไผ่ อำเภอสันทราย จังหวัดเชียงใหม่ 50290',
+                schoolInfoAddress: '태국 치앙마이 산사이군 파파이면 10구역 182/6, 50290',
                 schoolInfoPhoneLabel: '전화',
                 weekLine: '주간 출근 그래프',
                 cancelClass: '수업 취소',
@@ -15053,7 +15073,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 otSheetBadge: '시트 OT',
                 otAutoBadge: '출석 자동',
                 otFromRoomTt: '시간표+출석',
-                otRefreshSheet: 'Refresh การรายงาน OT',
+                otRefreshSheet: 'OT 보고 새로고침',
                 otRefreshSheetOk: '시트 OT를 새로고침했습니다',
                 otRefreshSheetFail: '시트 OT 동기화 실패',
                 otRefreshSheetBusy: '시트에서 OT 불러오는 중…',
@@ -15895,7 +15915,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 taehyunSig: 'ขอให้วันนี้เป็นวันที่ดีของคุณครู',
                 schoolInfoOpenAria: 'ดูข้อมูลโรงเรียน',
                 schoolInfoTitle: 'Hongik GeeJ',
-                schoolInfoAka: 'ฮงอิก จีเจ',
+                schoolInfoAka: 'Hongik GeeJ',
                 schoolInfoType: 'สถาบันสอนภาษาเกาหลี',
                 schoolInfoAddressLabel: 'ที่ตั้ง',
                 schoolInfoAddress: '182/6 หมู่ 10 ตำบลป่าไผ่ อำเภอสันทราย จังหวัดเชียงใหม่ 50290',
@@ -16877,7 +16897,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 taehyunSig: 'Have a wonderful day, teacher',
                 schoolInfoOpenAria: 'View school information',
                 schoolInfoTitle: 'Hongik GeeJ',
-                schoolInfoAka: 'ฮงอิก จีเจ',
+                schoolInfoAka: 'Hongik GeeJ',
                 schoolInfoType: 'Korean Language Institute',
                 schoolInfoAddressLabel: 'Address',
                 schoolInfoAddress: '182/6 Moo 10, Pa Phai, San Sai, Chiang Mai 50290',
@@ -17017,7 +17037,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 otSheetBadge: 'Sheet OT',
                 otAutoBadge: 'Auto from attendance',
                 otFromRoomTt: 'Timetable + attendance',
-                otRefreshSheet: 'Refresh การรายงาน OT',
+                otRefreshSheet: 'Refresh OT report',
                 otRefreshSheetOk: 'OT refreshed from sheet',
                 otRefreshSheetFail: 'Sheet OT sync failed',
                 otRefreshSheetBusy: 'Fetching OT from sheet…',
@@ -17485,7 +17505,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             }
             if (currentUser && document.getElementById('help-panel')?.classList.contains('open')) {
                 helpAiLog = [];
-                renderHelpPanel();
+                window.hkRenderHelpPanel?.();
             }
         }
 
@@ -22203,6 +22223,21 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 return localArr;
             }
         }
+                /** Synced values are data only: angle brackets and attribute-breaking quotes are neutralised. */
+        function cleanSynced(v, key) {
+            if (typeof v === 'string') {
+                let s = v.replace(/</g, '\u2039').replace(/>/g, '\u203a');
+                if (/photo|avatar|url|src|href/i.test(String(key || ''))) s = /^\s*(javascript|vbscript):/i.test(s) ? '' : s.replace(/"/g, '%22');
+                return s;
+            }
+            if (Array.isArray(v)) return v.map((x) => cleanSynced(x, key));
+            if (v && typeof v === 'object') {
+                const out = {};
+                Object.keys(v).forEach((k) => { out[k] = cleanSynced(v[k], k === 'data' || k === 'photos' ? k : (key === 'photos' ? 'photo' : k)); });
+                return out;
+            }
+            return v;
+        }
         async function fetchPortalStoreRow(sb, storeName) {
             if (!sb) return null;
             try {
@@ -22211,8 +22246,8 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                     .select('data, updated_at')
                     .eq('store_name', storeName)
                     .maybeSingle();
-                if (error || !data) return null;
-                return data;
+                                if (error || !data) return null;
+                return cleanSynced(data);
             } catch (_) {
                 return null;
             }
@@ -22244,9 +22279,16 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             if (!row) return local;
             return mergeNameLists(local, row.data).data;
         }
+                /** Like fetchPortalStoreRow, but a failed read throws instead of looking like an empty row. */
+        async function fetchPortalStoreRowStrict(sb, storeName) {
+            if (!sb) return null;
+            const { data, error } = await sb.from('portal_stores').select('data, updated_at').eq('store_name', storeName).maybeSingle();
+                        if (error) throw error;
+            return data ? cleanSynced(data) : null;
+        }
         async function buildMergedHelpChatsPayload(sb) {
+            const row = await fetchPortalStoreRowStrict(sb, 'helpChats');
             const local = loadHelpChats();
-            const row = await fetchPortalStoreRow(sb, 'helpChats');
             if (!row) return local;
             return mergeHelpChats(local, row.data).data;
         }
@@ -22660,8 +22702,22 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             const local = localData && typeof localData === 'object' ? localData : { threads: [] };
             const remote = remoteData && typeof remoteData === 'object' ? remoteData : { threads: [] };
             const threadMap = new Map();
-            const ingestThread = (th) => {
-                if (!th || !th.id) return;
+                        // how far each reader has read: a copy whose flag is off has seen everything it holds
+            const stampRead = (th) => {
+                const msgs = th.messages || [];
+                const last = (test) => msgs.reduce((a, m) => (m && test(m) && String(m.at || '') > a ? String(m.at) : a), '');
+                const readAt = { ...(th.readAt || {}) };
+                const mark = (key, at) => { if (at && at > String(readAt[key] || '')) readAt[key] = at; };
+                if (th.type === 'peer') (th.members || []).forEach((id) => { if (!th.unread?.[id]) mark(id, last((m) => m.byId !== id)); });
+                else {
+                    if (!th.unreadForHead) mark('head', last((m) => m.kind === 'user'));
+                    if (!th.unreadForUser) mark('user', last((m) => m.kind === 'head'));
+                }
+                return { ...th, readAt };
+            };
+            const ingestThread = (raw) => {
+                if (!raw || !raw.id) return;
+                const th = stampRead(raw);
                 const id = String(th.id);
                 const prev = threadMap.get(id);
                 if (!prev) {
@@ -22673,13 +22729,17 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                     if (!m || !m.id) return;
                     const mid = String(m.id);
                     const old = msgMap.get(mid);
-                    if (!old || String(m.at || '') >= String(old.at || '')) msgMap.set(mid, m);
+                    if (!old || String(m.reactedAt || m.at || '') >= String(old.reactedAt || old.at || '')) msgMap.set(mid, m);
                 });
                 const a = String(prev.updatedAt || '');
                 const b = String(th.updatedAt || '');
                 const base = b >= a ? th : prev;
+                                const readAt = { ...(prev.readAt || {}) };
+                Object.entries(th.readAt || {}).forEach(([k, v]) => { if (String(v) > String(readAt[k] || '')) readAt[k] = v; });
                 threadMap.set(id, {
                     ...base,
+                    readAt,
+                    unread: { ...(prev.unread || {}), ...(th.unread || {}) },
                     messages: [...msgMap.values()].sort((x, y) => String(x.at || '').localeCompare(String(y.at || ''))),
                     // Prefer newer thread's unread flags so "mark read" can clear after sync
                     unreadForHead: b > a ? !!th.unreadForHead : (a > b ? !!prev.unreadForHead : !!(prev.unreadForHead || th.unreadForHead)),
@@ -22688,9 +22748,21 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             };
             (Array.isArray(local.threads) ? local.threads : []).forEach(ingestThread);
             (Array.isArray(remote.threads) ? remote.threads : []).forEach(ingestThread);
-            const threads = [...threadMap.values()].sort((a, b) =>
+                        const threads = [...threadMap.values()].sort((a, b) =>
                 String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
             );
+            threads.forEach((th) => {
+                const newer = (key, test) => (th.messages || []).some((m) => test(m) && String(m.at || '') > String(th.readAt?.[key] || ''));
+                if (th.type === 'peer') {
+                    const unread = {};
+                    (th.members || []).forEach((id) => { unread[id] = newer(id, (m) => m.byId !== id); });
+                    th.unread = unread;
+                } else {
+                    delete th.unread;
+                    th.unreadForHead = newer('head', (m) => m.kind === 'user') && (th.unreadForHead !== false || !!th.readAt?.head);
+                    th.unreadForUser = newer('user', (m) => m.kind === 'head') && (th.unreadForUser !== false || !!th.readAt?.user);
+                }
+            });
             // a deleted conversation must not come back from a device that still has it
             const deleted = { ...(remote.deleted || {}), ...(local.deleted || {}) };
             const next = { threads: threads.filter((th) => !deleted[th.id]), deleted };
@@ -22757,7 +22829,7 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
             if (!entry || typeof entry !== 'object') return false;
             // Backup archive only — never apply into live portal stores
             if (name === 'systemBackup') return false;
-            const remoteData = 'data' in entry ? entry.data : entry;
+            const remoteData = cleanSynced('data' in entry ? entry.data : entry, name);
             const remoteAt = String(entry.updatedAt || '');
             portalSyncApplying = true;
             try {
@@ -22990,7 +23062,10 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                     return false;
                 }
                 if (name === 'helpChats') {
-                    const merged = mergeHelpChats(loadHelpChats(), remoteData);
+                                        const merged = mergeHelpChats(loadHelpChats(), remoteData);
+                    const keys = (d) => [...(d?.threads || []).flatMap((th) => (th.messages || []).map((m) => th.id + '/' + m.id + '/' + (m.reactedAt || ''))), ...Object.keys(d?.deleted || {})];
+                    const remoteKeys = new Set(keys(remoteData));
+                    if (keys(merged.data).some((k) => !remoteKeys.has(k))) queuePortalStorePush('helpChats');
                     if (merged.changed) {
                         saveHelpChats(merged.data, { syncRemote: false });
                         return true;
@@ -23288,9 +23363,24 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                         } finally {
                             portalSyncApplying = false;
                         }
-                        stores[name] = { data: merged, updatedAt: at };
+                                                stores[name] = { data: merged, updatedAt: new Date().toISOString() };
                     } catch (_) {
-                        stores[name] = { data: collectPortalStorePayload(name), updatedAt: at };
+                        portalSyncPending.add(name);
+                        setTimeout(() => { flushPortalStorePush(); }, 5000);
+                    }
+                    continue;
+                }
+                if (name === 'otReports') {
+                    try {
+                        const row = await fetchPortalStoreRowStrict(sb, 'otReports');
+                        if (row) {
+                            const merged = mergeOtReportsMaps(ensureOtBundleHydrated(), row.data);
+                            if (merged.changed) saveOtBundle(merged.map, { syncRemote: false, tick: true });
+                        }
+                        stores[name] = { data: collectPortalStorePayload(name), updatedAt: new Date().toISOString() };
+                    } catch (_) {
+                        portalSyncPending.add(name);
+                        setTimeout(() => { flushPortalStorePush(); }, 5000);
                     }
                     continue;
                 }
@@ -25630,13 +25720,17 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                 String(L.to || L.from || '') >= d
             );
         }
-        function attendStatusFor(person, present, dateKey) {
+                const attendEdits = { date: '', map: {} };
+        function attendStatusFor(person, present, dateKey, draftOff) {
             const d = dateKey || todayKey();
             if (present) return { cls: 'st-present', label: t('attendPresent') };
             if (isOnLeaveOnDate(person.id, d)) return { cls: 'st-leave', label: t('attendLeave') };
             if (holidaysOnDate(d).length) return { cls: 'st-holiday', label: t('attendHoliday') };
             const [y, m, day] = d.split('-').map(Number);
-            if (!isWorkDayForUser(person, new Date(y, m - 1, day))) {
+                        const date = new Date(y, m - 1, day);
+            const off = draftOff === undefined ? !isWorkDayForUser(person, date)
+                : draftOff || !workDayKeysForUser(person).includes(weekdayKeyFromDate(date));
+            if (off) {
                 return { cls: 'st-off', label: t('attendOffDay') };
             }
             return { cls: 'st-absent', label: t('attendAbsent') };
@@ -25644,11 +25738,13 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
         function renderAttendRows(container, presentMap, interactive) {
             if (!container) return;
             const staff = attendanceStaff();
-            const dKey = todayKey();
+                        const dKey = todayKey();
+            if (attendEdits.date !== dKey) { attendEdits.date = dKey; attendEdits.map = {}; }
+            if (interactive) Object.assign(presentMap, attendEdits.map);
             container.innerHTML = staff.map((p, i) => {
                 const on = !!presentMap[p.id];
                 const c = teacherColor(p, i);
-                const st = attendStatusFor(p, on, dKey);
+                const st = attendStatusFor(p, on, dKey, !!presentMap['off:' + p.id]);
                 return `<button type="button" class="attend-row${on ? ' on' : ''}" data-attend-id="${p.id}" ${interactive ? '' : 'disabled'} style="border-left:4px solid ${c.accent}">
                     <span class="box"><i class="ph-bold ph-check"></i></span>
                     <span class="aname" style="color:${c.accent}">${displayName(p)}</span>
@@ -25676,7 +25772,9 @@ html body #dash-shell .dash-header #dash-name, html body .dash-body h3, html bod
                     box.setAttribute('aria-checked', String(off));
                     box.querySelector('i').className = `ph-bold ${off ? 'ph-check-square' : 'ph-square'}`;
                     const person = staff.find(x => x.id === id) || resolveAccountById(id);
-                    const st = off && !presentMap[id] ? { cls: 'st-off', label: t('attendOffDay') } : attendStatusFor(person || { id }, !!presentMap[id], dKey);
+                                        attendEdits.map[id] = !!presentMap[id];
+                    attendEdits.map[offKey] = off;
+                    const st = attendStatusFor(person || { id }, !!presentMap[id], dKey, off);
                     const stEl = btn.querySelector('.astatus');
                     if (stEl) {
                         stEl.className = `astatus ${st.cls}`;
@@ -28266,7 +28364,8 @@ const PT_ONLINE_RATE = 200;
             // Each device enters the 4-digit school code once; the database counts wrong tries.
             function showDeviceGate(locked) {
                 document.getElementById('device-form').classList.toggle('hidden', !locked);
-                document.getElementById('login-form').classList.toggle('hidden', locked);
+                                document.getElementById('login-form').classList.toggle('hidden', locked);
+                if (locked) document.getElementById('device-pass').focus();
             }
             ensureSupabaseClient().then(async (sb) => {
                 const { data } = sb ? await sb.auth.getSession() : { data: null };
@@ -28275,15 +28374,26 @@ const PT_ONLINE_RATE = 200;
             }).catch(() => showDeviceGate(true));
             document.getElementById('device-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const input = document.getElementById('device-pass');
+                                const input = document.getElementById('device-pass');
                 const err = document.getElementById('device-error');
-                const sb = await ensureSupabaseClient();
+                const btn = e.target.querySelector('[type="submit"]');
+                if (btn?.disabled) return;
+                if (btn) btn.disabled = true;
                 let result = null;
-                if (sb) {
-                    let { data } = await sb.auth.getSession();
-                    if (!data?.session) ({ data } = await sb.auth.signInAnonymously());
-                    if (data?.session) ({ data: result } = await sb.rpc('enroll_device', { p_code: input.value }));
+                try {
+                    const sb = await ensureSupabaseClient();
+                    if (sb) {
+                        let { data } = await sb.auth.getSession();
+                        if (!data?.session) ({ data } = await sb.auth.signInAnonymously());
+                        if (data?.session) ({ data: result } = await sb.rpc('enroll_device', { p_code: input.value }));
+                    }
+                } catch (_) {
+                    result = null;
+                } finally {
+                    if (btn) btn.disabled = false;
                 }
+                err.removeAttribute('data-i18n');
+                err.textContent = result ? t('badPass') : 'เชื่อมต่อไม่ได้ · 연결할 수 없습니다 · Cannot connect';
                 input.value = '';
                 document.getElementById('device-locked').classList.toggle('hidden', result !== 'locked');
                 err.classList.toggle('hidden', result === 'ok' || result === 'locked');
@@ -28336,9 +28446,7 @@ const PT_ONLINE_RATE = 200;
                     // Browser restored prior digits — keep only what the user just typed.
                     const v = String(passcode.value || '');
                     passcodeFreshStart = false;
-                    if (v.length > 1) {
-                        try { passcode.value = v.slice(-1); } catch (_) {}
-                    }
+                                        // a paste arrives as several digits at once: keep them all
                 }
                 passcodeAttemptBuf = String(passcode?.value || '');
             });
@@ -30828,7 +30936,7 @@ const PT_ONLINE_RATE = 200;
                     const presentMap = { ...day.present };
                     renderAttendRows(document.getElementById('dir-attend-list'), presentMap, true);
                     document.getElementById('dir-attend-save')?.addEventListener('click', () => {
-                        setAttendanceDay(todayKey(), presentMap, true);
+                        setAttendanceDay(todayKey(), presentMap, true); attendEdits.map = {};
                         const msg = document.getElementById('dir-attend-msg');
                         if (msg) msg.textContent = t('attendSaved');
                         attendStatsNav = { view: 'detail' };
@@ -32819,9 +32927,9 @@ const PT_ONLINE_RATE = 200;
             const idx = list.indexOf(userId);
             if (idx >= 0) list.splice(idx, 1);
             else list.push(userId);
-            if (list.length) msg.reactions[emoji] = list;
+                        if (list.length) msg.reactions[emoji] = list;
             else delete msg.reactions[emoji];
-            th.updatedAt = new Date().toISOString();
+            msg.reactedAt = th.updatedAt = new Date().toISOString();
             saveHelpChats(store);
             return true;
         }
@@ -33188,13 +33296,18 @@ const PT_ONLINE_RATE = 200;
             const input = document.getElementById('help-inbox-input');
             const text = (input?.value || '').trim();
             if (!text) return;
-            helpPushMessage(helpUi.inboxId, {
+                        const sent = helpPushMessage(helpUi.inboxId, {
                 kind: 'head',
                 byId: currentUser.id,
                 byName: displayName(currentUser),
                 byRole: currentUser.role,
                 text
             });
+            if (!sent) {
+                alert(helpL('삭제된 대화입니다. 메시지가 전송되지 않았습니다.', 'แชตนี้ถูกลบแล้ว ข้อความยังไม่ถูกส่ง', 'This chat was deleted. The message was not sent.'));
+                renderHelpInbox();
+                return;
+            }
             if (input) input.value = '';
             renderHelpInbox();
             updateHelpFabBadge();
@@ -33386,8 +33499,7 @@ const PT_ONLINE_RATE = 200;
             }
             const threads = helpPairThreads(store, me, other.id);
             if (threads.some((th) => th.unread?.[me])) {
-                const now = new Date().toISOString();
-                threads.forEach((th) => { th.unread = { ...(th.unread || {}), [me]: false }; th.updatedAt = now; });
+                                threads.forEach((th) => { th.unread = { ...(th.unread || {}), [me]: false }; });
                 saveHelpChats(store);
             }
             document.getElementById('help-peer-title').textContent = displayName(other);
@@ -33399,6 +33511,7 @@ const PT_ONLINE_RATE = 200;
             box.scrollTop = box.scrollHeight;
             updateHelpFabBadge();
         }
+        window.hkRenderHelpPanel = () => renderHelpPanel();
         function renderHelpPanel() {
             if (!currentUser) return;
             const isDirector = currentUser.role === 'director';
@@ -33494,7 +33607,7 @@ const PT_ONLINE_RATE = 200;
                 helpSendAiQuestion(document.getElementById('help-ai-input')?.value || '');
             });
             document.getElementById('help-ai-input')?.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
+                if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     helpSendAiQuestion(document.getElementById('help-ai-input')?.value || '');
                 }
@@ -33504,7 +33617,7 @@ const PT_ONLINE_RATE = 200;
                 helpSendToHead();
             });
             document.getElementById('help-head-input')?.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
+                if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     helpSendToHead();
                 }
@@ -33594,7 +33707,7 @@ const PT_ONLINE_RATE = 200;
         renderHelpPeer();
     };
     el('help-peer-send').addEventListener('click', send);
-    el('help-peer-input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) send(e); });
+    el('help-peer-input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) send(e); });
     el('chat-del-cancel').addEventListener('click', () => dlg.close());
     // keep clicks inside the dialog from closing the chat panel behind it
     dlg.addEventListener('click', (e) => e.stopPropagation());
@@ -33639,7 +33752,7 @@ const PT_ONLINE_RATE = 200;
                 helpSendInboxReply();
             });
             document.getElementById('help-inbox-input')?.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
+                if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     helpSendInboxReply();
                 }
@@ -37076,6 +37189,12 @@ const PT_ONLINE_RATE = 200;
                 syncModalOpenLock();
             }
 
+                        const alertSnooze = {};
+            ['click'].forEach((type) => document.addEventListener(type, (e) => {
+                if (e.target.closest('#dash-tabs')) { Object.keys(alertSnooze).forEach((k) => delete alertSnooze[k]); return; }
+                const m = e.target.closest('#leave-alert-modal, #cancel-alert-modal, #leave-result-modal, #cancel-ack-modal');
+                if (m && (e.target === m || e.target.closest('#' + m.id.replace('-modal', '-x')))) alertSnooze[m.id] = m.dataset.pendSig;
+            }, true));
             function maybeShowAlertPopups(user) {
                 if (!user) return;
                 if (!dashboardScreen || dashboardScreen.classList.contains('hidden-screen') ||
@@ -37090,6 +37209,15 @@ const PT_ONLINE_RATE = 200;
                     document.getElementById('sched-dayoff-confirm-modal')?.classList.remove('open');
                     return;
                 }
+                                const showOnce = (id, list, open) => {
+                    const m = document.getElementById(id);
+                    if (!m) return false;
+                    const sig = list.map((x) => x.id + ':' + (x.status || '')).join();
+                    m.dataset.pendSig = sig;
+                    if (!sig || alertSnooze[id] === sig) { m.classList.remove('open'); return false; }
+                    if (!(m.classList.contains('open') && m.dataset.shownSig === sig + lang)) { open(); m.dataset.shownSig = sig + lang; }
+                    return true;
+                };
                 // never stack a notice on top of a form the person is filling in; it shows after they close it
                 const notices = ['order-modal', 'cancel-alert-modal', 'sched-alert-modal', 'cancel-ack-modal', 'leave-result-modal', 'leave-alert-modal', 'attend-modal'];
                 if ([...document.querySelectorAll('.modal.open')].some((m) => !notices.includes(m.id))) return;
@@ -37098,22 +37226,18 @@ const PT_ONLINE_RATE = 200;
                     orderModal.classList.remove('open');
                     document.getElementById('cancel-ack-modal')?.classList.remove('open');
                     document.getElementById('leave-result-modal')?.classList.remove('open');
-                    if (pendingDirectorLeaveAlerts().length) {
+                                        if (showOnce('leave-alert-modal', pendingDirectorLeaveAlerts(), () => maybeShowLeaveAlertPopup(user))) {
                         document.getElementById('attend-modal')?.classList.remove('open');
                         document.getElementById('cancel-alert-modal')?.classList.remove('open');
                         document.getElementById('sched-alert-modal')?.classList.remove('open');
-                        maybeShowLeaveAlertPopup(user);
                         return;
                     }
-                    document.getElementById('leave-alert-modal')?.classList.remove('open');
                     if (user.role === 'director') {
-                        if (pendingDirectorCancels().length) {
+                                                if (showOnce('cancel-alert-modal', pendingDirectorCancels(), () => maybeShowCancelAlertPopup(user))) {
                             document.getElementById('attend-modal')?.classList.remove('open');
                             document.getElementById('sched-alert-modal')?.classList.remove('open');
-                            maybeShowCancelAlertPopup(user);
                             return;
                         }
-                        document.getElementById('cancel-alert-modal')?.classList.remove('open');
                         if (pendingDirectorSchedChanges().length) {
                             document.getElementById('attend-modal')?.classList.remove('open');
                             maybeShowSchedAlertPopup(user);
@@ -37133,20 +37257,16 @@ const PT_ONLINE_RATE = 200;
                 document.getElementById('sched-alert-modal')?.classList.remove('open');
                 document.getElementById('attend-modal')?.classList.remove('open');
                 const leaveResults = teacherUnackedLeaveResults(user.id);
-                if (leaveResults.length) {
+                                if (showOnce('leave-result-modal', leaveResults, () => maybeShowLeaveResultPopup(user, leaveResults))) {
                     orderModal.classList.remove('open');
                     document.getElementById('cancel-ack-modal')?.classList.remove('open');
-                    maybeShowLeaveResultPopup(user, leaveResults);
                     return;
                 }
-                document.getElementById('leave-result-modal')?.classList.remove('open');
                 const pendingAck = pendingTeacherAckCancels(user.id);
-                if (pendingAck.length) {
+                                if (showOnce('cancel-ack-modal', pendingAck, () => maybeShowCancelAckPopup(user, pendingAck))) {
                     orderModal.classList.remove('open');
-                    maybeShowCancelAckPopup(user, pendingAck);
                     return;
                 }
-                document.getElementById('cancel-ack-modal')?.classList.remove('open');
                 maybeShowOrderPopup(user);
             }
 
@@ -37219,13 +37339,14 @@ const PT_ONLINE_RATE = 200;
                 tickClock();
                 // Already open — keep in-progress checks; do NOT rebuild rows (innerHTML remount
                 // re-fires attendRowPop → list "bounces" 2–3× on softRefresh/sync while open)
-                if (modal.classList.contains('open') && modal._lang === lang) {
+                if (modal.classList.contains('open') && modal._lang === lang && modal._date === todayKey()) {
                     if (!modal._attendPresent) modal._attendPresent = presentMap;
                     return;
                 }
-                if (modal.classList.contains('open') && modal._attendPresent) Object.assign(presentMap, modal._attendPresent);
-                renderAttendRows(listEl, presentMap, true);
+                
+                                renderAttendRows(listEl, presentMap, true);
                 modal._lang = lang;
+                modal._date = todayKey();
                 modal._attendPresent = presentMap;
                 const msg = document.getElementById('attend-modal-msg');
                 if (msg) msg.textContent = '';
@@ -38369,8 +38490,10 @@ const stamped = stampLangText({ id: 'OT' + Date.now(), date, start, end, place, 
             });
             document.getElementById('attend-modal-save')?.addEventListener('click', () => {
                 if (!currentUser || currentUser.role !== 'director') return;
+                                if (attendModal?._date !== todayKey()) { maybeShowAlertPopups(currentUser); return; }
                 const presentMap = attendModal?._attendPresent || {};
                 setAttendanceDay(todayKey(), presentMap, true);
+                attendEdits.map = {};
                 attendPopupSnoozed = false;
                 if (attendModal) attendModal._attendPresent = null;
                 const msg = document.getElementById('attend-modal-msg');
@@ -38671,6 +38794,14 @@ const stamped = stampLangText({ id: 'OT' + Date.now(), date, start, end, place, 
                     }
                 } catch (_) {}
             });
+                        window.addEventListener('hongik-portal-synced', (ev) => {
+                if (!currentUser || !(ev?.detail?.stores || []).includes('helpChats')) return;
+                try {
+                    updateHelpFabBadge();
+                    const panel = document.getElementById('help-panel');
+                    if (panel?.classList.contains('open') && !panel.querySelector('.help-thread-row.open')) window.hkRenderHelpPanel?.();
+                } catch (_) {}
+            });
             window.addEventListener('hongik-portal-synced', (ev) => {
                 if (!currentUser) return;
                 if (dashboardScreen?.classList.contains('hidden-screen')) return;
@@ -38828,13 +38959,31 @@ const stamped = stampLangText({ id: 'OT' + Date.now(), date, start, end, place, 
         ['솔 선생님', 'Teacher Sol', 'คุณครูโซล'],
         ['새로이 선생님', 'Teacher Saeroi', 'คุณครูแซรอยด์']
     ];
+        /* fixed choices that are saved in one language */
+    const PHRASES = [
+        ['한국어: 기초', 'Korean: Basics', 'ภาษาเกาหลี: พื้นฐาน'],
+        ['한국어: 회화', 'Korean: Conversation', 'ภาษาเกาหลี: สนทนา'],
+        ['한국어: TOPIK 대비', 'Korean: TOPIK prep', 'ภาษาเกาหลี: ติวสอบ TOPIK'],
+        ['영어: 회화', 'English: Conversation', 'ภาษาอังกฤษ: สนทนา'],
+        ['영어: 비즈니스', 'English: Business', 'ภาษาอังกฤษ: ธุรกิจ'],
+        ['영어: TOEIC 대비', 'English: TOEIC prep', 'ภาษาอังกฤษ: ติวสอบ TOEIC'],
+        ['태국어: 회화', 'Thai: Conversation', 'ภาษาไทย: สนทนา'],
+        ['태국어: 읽기·쓰기', 'Thai: Reading and writing', 'ภาษาไทย: การอ่าน-เขียน'],
+        ['태국어: 비즈니스', 'Thai: Business', 'ภาษาไทย: ภาษาไทยธุรกิจ'],
+        ['학원 대면 수업 (฿300/시간)', 'On-site class (฿300/hr)', 'ห้องสอนสดที่สถาบัน (฿300/ชม.)'],
+        ['재택 온라인 수업 (฿200/시간)', 'Online from home (฿200/hr)', 'สอนออนไลน์ที่บ้าน (฿200/ชม.)'],
+        ['수업 장소', 'Teaching place', 'สถานที่สอน'],
+        ['개인 사유', 'Personal leave', 'ลากิจ'],
+        ['연차 / 대체휴무', 'Annual / compensatory', 'ลาพัก / ชดเชย'],
+        ['병가', 'Sick leave', 'ลาป่วย']
+    ];
     /* titles are replaced only when they are the whole label */
     const TITLES = [['원장님', 'Director', 'ผู้อำนวยการ'], ['원장', 'Head', 'หัวหน้า'], ['관리자', 'Admin', 'แอดมิน'], ['선생님', 'Teacher', 'คุณครู']];
     const SKIP = 'script,style,textarea,input,.lang-btn,[contenteditable="true"],option:not([value]),.help-bubble';
     const col = () => ({ ko: 0, en: 1, th: 2 })[document.documentElement.lang] ?? 0;
     const convert = (text, i) => {
         let out = text;
-        for (const row of NAMES) for (const [j, name] of row.entries()) if (j !== i && out.includes(name)) out = out.split(name).join(row[i]);
+        for (const row of [...PHRASES, ...NAMES]) for (const [j, name] of row.entries()) if (j !== i && out.includes(name)) out = out.split(name).join(row[i]);
         const bare = out.trim();
         const title = TITLES.find((row) => row.includes(bare));
         return title && title[i] !== bare ? out.replace(bare, title[i]) : out;

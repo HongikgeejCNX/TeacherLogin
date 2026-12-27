@@ -66,7 +66,8 @@ function token_() {
 
 function readStore_(token, name) {
   var rows = api_('/rest/v1/portal_stores?select=data&store_name=eq.' + name, 'get', null, token);
-  return rows.length && rows[0].data ? rows[0].data : {};
+  if (!rows.length || !rows[0].data) throw new Error('Cannot read ' + name + ' from the portal; nothing was changed');
+  return rows[0].data;
 }
 
 function writeStore_(token, name, data) {
@@ -112,8 +113,13 @@ function dayIn_(value, shown, month) {
 }
 
 function hm_(text) {
-  var m = String(text || '').match(/(\d{1,2}):(\d{2})/);
-  return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '';
+  var s = String(text || '');
+  var m = s.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  var h = Number(m[1]);
+  if (/pm|หลังเที่ยง|오후/i.test(s) && h < 12) h += 12;
+  if (/am|ก่อนเที่ยง|오전/i.test(s) && h === 12) h = 0;
+  return ('0' + h).slice(-2) + ':' + m[2];
 }
 
 function isOnline_(text) { return /ออนไลน์|온라인|online/i.test(String(text || '')); }
@@ -173,6 +179,7 @@ function sig_(r) { return [r.end, r.online ? 1 : 0].join('|'); }
 
 function writeSheetRow_(tab, row, r) {
   var p = r.date.split('-').map(Number);
+  tab.sheet.getRange(row, 6, 1, 2).setNumberFormat('@'); // times stay as typed, 24-hour
   tab.sheet.getRange(row, 2, 1, 6).setValues([[
     NAMES[r.teacher][0],
     new Date(p[0], p[1] - 1, p[2], 12),
@@ -186,11 +193,13 @@ function writeSheetRow_(tab, row, r) {
 function appendSheet_(r) {
   var ym = r.date.slice(0, 7);
   var tab = monthTabs_().filter(function (t) { return t.year + '-' + ('0' + t.month).slice(-2) === ym; })[0];
-  if (!tab) return;
-  var dates = tab.sheet.getRange(FIRST_ROW, 3, tab.sheet.getMaxRows() - FIRST_ROW + 1, 1).getDisplayValues();
-  for (var i = 0; i < dates.length; i++) {
-    if (!dates[i][0]) { writeSheetRow_(tab, FIRST_ROW + i, r); return; }
+  if (!tab) return false;
+  var cells = tab.sheet.getRange(FIRST_ROW, 2, tab.sheet.getMaxRows() - FIRST_ROW + 1, 6).getDisplayValues();
+  for (var i = 0; i < cells.length; i++) {
+    if (cells[i].join('').trim() === '') { writeSheetRow_(tab, FIRST_ROW + i, r); return true; }
   }
+  console.warn('No empty row in ' + tab.sheet.getName() + ' for ' + r.teacher + ' ' + r.date);
+  return false;
 }
 
 function putPortal_(ot, pt, r, old) {
@@ -199,21 +208,24 @@ function putPortal_(ot, pt, r, old) {
   var hours = (Number(r.end.slice(0, 2)) * 60 + Number(r.end.slice(3)) - Number(r.start.slice(0, 2)) * 60 - Number(r.start.slice(3))) / 60;
   var rate = r.online ? 200 : 300;
   if (r.teacher === 'sol') {
+    var prev = (pt.records || []).filter(function (x) { return x.id === id; })[0] || { teacherName: 'โซล', weeks: 1, students: [], source: 'sheet' };
+    var weeks = Number(prev.weeks) || 1;
     pt.records = (pt.records || []).filter(function (x) { return x.id !== id; });
     if (pt.deleted) delete pt.deleted[id];
-    pt.records.push({
-      id: id, teacherId: 'parttime', teacherName: 'โซล', date: r.date, start: r.start, end: r.end,
-      hours: hours, weeks: 1, totalHours: hours, rate: rate, totalBaht: Math.round(hours * rate),
-      place: r.online ? 'online' : 'site', students: [], subject: r.subject, source: 'sheet', updatedAt: now
-    });
+    pt.records.push(Object.assign({}, prev, {
+      id: id, teacherId: 'parttime', date: r.date, start: r.start, end: r.end,
+      hours: hours, weeks: weeks, totalHours: hours * weeks, rate: rate, totalBaht: Math.round(hours * weeks * rate),
+      place: r.online ? 'online' : 'site', subject: r.subject || prev.subject || '', updatedAt: now
+    }));
     return;
   }
   var box = ot[r.teacher] || { items: [] };
+  var was = (box.items || []).filter(function (x) { return x.id === id; })[0] || { source: 'report', auto: false };
   box.items = (box.items || []).filter(function (x) { return x.id !== id; });
-  box.items.push({
-    id: id, date: r.date, start: r.start, end: r.end, source: 'report', auto: false,
-    subject: r.subject, subjectTh: r.subject, place: r.online ? 'online' : 'site', rate: rate
-  });
+  box.items.push(Object.assign({}, was, {
+    id: id, date: r.date, start: r.start, end: r.end,
+    subject: r.subject || was.subject, subjectTh: r.subject || was.subjectTh, place: r.online ? 'online' : 'site', rate: rate
+  }));
   box.updatedAt = now;
   ot[r.teacher] = box;
 }
@@ -273,7 +285,14 @@ function syncNow() {
     var toDelete = [];
     var changedWeb = false;
     Object.keys(keys).forEach(function (k) {
-      var s = sheet[k], w = web[k], before = last[k];
+      var parts = String(last[k] || '').split('@');
+      var s = sheet[k], w = web[k], before = parts[0], missingSince = Number(parts[1]) || 0;
+      if (before && !(s && w) && (s || w)) {
+        if (!missingSince || Date.now() - missingSince < 10 * 60 * 1000) {
+          next[k] = before + '@' + (missingSince || Date.now());
+          return;
+        }
+      }
       if (s && w) {
         if (sig_(s) !== sig_(w)) {
           // whichever side changed since last time wins; the sheet wins a tie
@@ -286,7 +305,7 @@ function syncNow() {
         else { putPortal_(ot, pt, s); changedWeb = true; next[k] = sig_(s); }
       } else if (w) {
         if (before) toDelete.push({ key: k, side: 'web', row: w, sig: before });
-        else { appendSheet_(w); next[k] = sig_(w); }
+        else if (appendSheet_(w)) { next[k] = sig_(w); }
       }
     });
 
