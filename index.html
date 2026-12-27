@@ -11431,6 +11431,53 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
 .help-thread-row .help-thread-card { margin: 0; flex: 1; min-width: 0; }
 .help-thread-del { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 10px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 1.05rem; cursor: pointer; }
 </style>
+<style id="ot-report-style">
+.attend-row .aoff { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: .25rem; font-size: .8rem; font-weight: 700; color: #64748b; border: 1px solid #cbd5e1; border-radius: 999px; padding: .2rem .6rem; background: #fff; }
+.attend-row .aoff.on { color: #92400e; border-color: #f59e0b; background: #fef3c7; }
+.ot-table { width: 100%; border-collapse: collapse; font-size: .85rem; background: #fff; border-radius: 12px; overflow: hidden; margin: .4rem 0 .6rem; box-shadow: 0 0 0 1px #e2e8f0; }
+.ot-table th { background: #1e3a5f; color: #fff; text-align: left; padding: .5rem .6rem; font-size: .75rem; white-space: nowrap; }
+.ot-table td { padding: .5rem .6rem; border-top: 1px solid #eef2f7; vertical-align: middle; color: #1f2937; }
+.ot-table td small { display: block; color: #64748b; font-size: .7rem; }
+.ot-table tbody tr:nth-child(even) { background: #f8fafc; }
+.ot-table .num { text-align: right; white-space: nowrap; }
+.ot-table .money { font-weight: 800; color: #166534; }
+.ot-table td.n { color: #94a3b8; width: 2rem; }
+.ot-table tfoot td { background: #f1f5f9; font-weight: 800; border-top: 2px solid #1e3a5f; }
+.ot-place { font-size: .72rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; background: #e0f2fe; color: #075985; white-space: nowrap; }
+.ot-place.online { background: #f3e8ff; color: #6b21a8; }
+.ot-report-btn { width: 100%; margin: .7rem 0 0; }
+#ot-report { position: fixed; inset: 0; z-index: 30000; background: rgba(15,23,42,.6); overflow: auto; padding: 1.2rem .6rem; }
+.ot-report-paper { max-width: 52rem; margin: 0 auto; background: #fff; border-radius: 16px; padding: 1.4rem; }
+.ot-report-bar { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
+.ot-report-school { margin: .6rem 0 0; color: #64748b; font-size: .8rem; }
+.ot-report-paper h2 { margin: .1rem 0 .8rem; font-size: 1.3rem; color: #1e3a5f; font-weight: 800; }
+.ot-report-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: 1rem; }
+.ot-report-totals div { border: 1px solid #e2e8f0; border-radius: 12px; padding: .5rem .7rem; }
+.ot-report-totals span { display: block; font-size: .72rem; color: #64748b; }
+.ot-report-totals b { font-size: 1.25rem; color: #0f172a; }
+.ot-report-totals .due { background: #ecfdf5; border-color: #86efac; }
+.ot-report-paper h3 { display: flex; justify-content: space-between; margin: .9rem 0 0; font-weight: 800; color: #0f172a; }
+@media (max-width: 640px) {
+    .ot-report-totals { grid-template-columns: 1fr 1fr; }
+    .ot-table, .ot-table tbody, .ot-table tfoot, .ot-table tr, .ot-table td { display: block; }
+    .ot-table thead, .ot-table td.n { display: none; }
+    .ot-table tbody tr { border-top: 1px solid #e2e8f0; padding: .35rem 0; }
+    .ot-table td { border: 0; padding: .1rem .7rem; }
+    .ot-table tbody td[data-l] { display: flex; justify-content: space-between; gap: .8rem; text-align: right; }
+    .ot-table tbody td[data-l]::before { content: attr(data-l); color: #94a3b8; font-size: .72rem; }
+    .ot-table td small { display: inline; margin-left: .3rem; }
+    .ot-table tfoot tr { display: flex; justify-content: space-between; background: #f1f5f9; }
+    .ot-table tfoot td { border: 0; padding: .5rem .7rem; }
+}
+@media print {
+    body:has(#ot-report) > *:not(#ot-report) { display: none !important; }
+    #ot-report { position: static; background: none; padding: 0; overflow: visible; }
+    .ot-report-paper { max-width: none; padding: 0; }
+    .ot-report-bar { display: none; }
+    #ot-report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #ot-report section { break-inside: avoid; }
+}
+</style>
 </head>
 <body>
     <div class="bg-stage" aria-hidden="true">
@@ -20594,8 +20641,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
         function solOtEntries() {
             return (loadPartTime().records || [])
                 .filter((r) => r && r.teacherId === 'parttime' && r.date && r.start && r.end)
-                .map((r) => ({ date: r.date, start: r.start, end: r.end, rate: r.rate, source: 'sheet', fromSheet: true,
-                    subject: r.place === 'online' ? 'OT · ออนไลน์' : 'OT · สอนที่สถาบัน' }));
+                .map((r) => ({ date: r.date, start: r.start, end: r.end, rate: r.rate, source: 'sheet', fromSheet: true, place: r.place, subject: r.subject || '' }));
         }
         function otEntriesForMonth(teacherId, ym) {
             return (teacherId === 'sol' ? solOtEntries() : loadOT(teacherId).filter(isTeacherReportedOt))
@@ -23688,8 +23734,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
             return { bars, workedDays };
         }
         function attendGraphStaff() {
-            // the director checks teachers, not themselves
-            return teacherAccounts();
+            return attendanceStaff();
         }
         function isRecordedAttendDay(dateKey) {
             const day = getAttendanceDay(dateKey);
@@ -25425,8 +25470,8 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
             return days;
         }
         function attendanceStaff() {
-            // teachers only — director does not check themselves
-            return teacherAccounts();
+            // salaried teachers only — part-time staff are not checked
+            return teacherAccounts().filter((a) => a.id !== 'parttime' && a.id !== 'saeroi');
         }
         function workDayKeysForUser(u) {
             if (!u) return ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -25439,8 +25484,9 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
             return ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
         }
         function isWorkDayForUser(u, dateObj = new Date()) {
-            const key = weekdayKeyFromDate(dateObj instanceof Date ? dateObj : new Date());
-            return workDayKeysForUser(u).includes(key);
+            const date = dateObj instanceof Date ? dateObj : new Date();
+            if (u && getAttendanceDay(dateKeyFromDate(date)).present['off:' + u.id]) return false;
+            return workDayKeysForUser(u).includes(weekdayKeyFromDate(date));
         }
         function holidaysOnDate(dateKey) {
             const d = dateKey || todayKey();
@@ -25480,16 +25526,30 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                     <span class="box"><i class="ph-bold ph-check"></i></span>
                     <span class="aname" style="color:${c.accent}">${displayName(p)}</span>
                     <span class="astatus ${st.cls}">${st.label}</span>
+                    <span class="aoff${presentMap['off:' + p.id] ? ' on' : ''}" role="checkbox" aria-checked="${!!presentMap['off:' + p.id]}"><i class="ph-bold ${presentMap['off:' + p.id] ? 'ph-check-square' : 'ph-square'}"></i> ${lang === 'th' ? 'วันหยุด' : lang === 'en' ? 'Day off' : '휴무'}</span>
                 </button>`;
             }).join('');
             if (!interactive) return;
             container.querySelectorAll('[data-attend-id]').forEach((btn) => {
-                btn.addEventListener('click', () => {
+                btn.addEventListener('click', (e) => {
                     const id = btn.dataset.attendId;
-                    presentMap[id] = !presentMap[id];
+                    const offKey = 'off:' + id;
+                    // present and day off cannot both be ticked
+                    if (e.target.closest('.aoff')) {
+                        presentMap[offKey] = !presentMap[offKey];
+                        if (presentMap[offKey]) presentMap[id] = false;
+                    } else {
+                        presentMap[id] = !presentMap[id];
+                        if (presentMap[id]) presentMap[offKey] = false;
+                    }
+                    const off = !!presentMap[offKey];
                     btn.classList.toggle('on', !!presentMap[id]);
+                    const box = btn.querySelector('.aoff');
+                    box.classList.toggle('on', off);
+                    box.setAttribute('aria-checked', String(off));
+                    box.querySelector('i').className = `ph-bold ${off ? 'ph-check-square' : 'ph-square'}`;
                     const person = staff.find(x => x.id === id) || resolveAccountById(id);
-                    const st = attendStatusFor(person || { id }, !!presentMap[id], dKey);
+                    const st = off && !presentMap[id] ? { cls: 'st-off', label: t('attendOffDay') } : attendStatusFor(person || { id }, !!presentMap[id], dKey);
                     const stEl = btn.querySelector('.astatus');
                     if (stEl) {
                         stEl.className = `astatus ${st.cls}`;
@@ -25498,7 +25558,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                 });
             });
         }
-        const PT_ONLINE_RATE = 200;
+const PT_ONLINE_RATE = 200;
         function ptL(ko, th, en) { return lang === 'th' ? th : lang === 'en' ? en : ko; }
         function ptPlaceRate() { return document.getElementById('pt-calc-place')?.value === 'online' ? PT_ONLINE_RATE : PT_RATE; }
         function ptStudentList() {
@@ -30727,6 +30787,79 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                 document.getElementById('attend-graph-open-btn')?.addEventListener('click', () => go({ view: 'detail' }, 'attend-graph-slide-in'));
             }
 
+            const otL = (ko, th, en) => (lang === 'th' ? th : lang === 'en' ? en : ko);
+            const otEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+            function otParts(o) {
+                const online = o.place ? o.place === 'online' : Number(o.rate) === 200;
+                const d = new Date(o.date + 'T00:00:00');
+                return {
+                    online,
+                    day: weekdayLabel(weekdayKeyFromDate(d)),
+                    date: `${o.date.slice(8, 10)}/${o.date.slice(5, 7)}/${o.date.slice(0, 4)}`,
+                    subject: pickLangText(o, 'subject') || o.subject || '—',
+                    place: online ? otL('온라인(자택)', 'ออนไลน์ที่บ้าน', 'Online') : otL('학원', 'สอนที่สถาบัน', 'At school'),
+                    hours: otPaidHours(o.start, o.end),
+                    pay: otPayBaht(o.start, o.end, o.rate)
+                };
+            }
+            /** numbered list of sessions with totals; action(o) may add a button to a row */
+            function otTableHtml(ots, action) {
+                if (!ots.length) return `<p class="empty-note">${t('noOt')}</p>`;
+                const rows = ots.map((o, i) => {
+                    const r = otParts(o);
+                    return `<tr><td class="n">${i + 1}</td>
+                        <td data-l="${otL('날짜', 'วันที่', 'Date')}"><b>${r.date}</b><small>${otEsc(r.day)}</small></td>
+                        <td data-l="${otL('과목', 'วิชา', 'Subject')}">${otEsc(r.subject)}</td>
+                        <td data-l="${otL('장소', 'สถานที่', 'Place')}"><span class="ot-place${r.online ? ' online' : ''}">${r.place}</span></td>
+                        <td data-l="${otL('시간', 'เวลา', 'Time')}">${otEsc(o.start)}–${otEsc(o.end)}</td>
+                        <td class="num" data-l="${otL('인정 시간', 'ชั่วโมง', 'Hours')}">${r.hours}</td>
+                        <td class="num money" data-l="${otL('금액', 'ค่า OT', 'Pay')}">${t('baht')}${r.pay.toLocaleString()}</td>
+                        ${action ? `<td class="act">${action(o)}</td>` : ''}</tr>`;
+                }).join('');
+                return `<table class="ot-table"><thead><tr><th>#</th><th>${otL('날짜', 'วันที่', 'Date')}</th><th>${otL('과목', 'วิชา', 'Subject')}</th><th>${otL('장소', 'สถานที่', 'Place')}</th><th>${otL('시간', 'เวลา', 'Time')}</th><th class="num">${otL('인정 시간', 'ชม.', 'Hrs')}</th><th class="num">${otL('금액', 'ค่า OT', 'Pay')}</th>${action ? '<th></th>' : ''}</tr></thead>
+                    <tbody>${rows}</tbody>
+                    <tfoot><tr><td colspan="5">${otL('합계', 'รวม', 'Total')} · ${ots.length} ${otL('회', 'รายการ', 'sessions')}</td><td class="num">${otMonthHoursSum(ots)}</td><td class="num money">${t('baht')}${otMonthPaySum(ots).toLocaleString()}</td>${action ? '<td></td>' : ''}</tr></tfoot></table>`;
+            }
+            /** printable month summary */
+            function openOtReport(teachers, ym) {
+                document.getElementById('ot-report')?.remove();
+                const groups = teachers.map((tea) => ({ name: displayName(tea), ots: otEntriesForMonth(tea.id, ym) })).filter((g) => g.ots.length);
+                const all = groups.flatMap((g) => g.ots);
+                const title = `${otL('초과근무 요약', 'สรุปค่าทำงานล่วงเวลา (OT)', 'Overtime summary')} · ${ym.slice(5, 7)}/${ym.slice(0, 4)}`;
+                const box = document.createElement('div');
+                box.id = 'ot-report';
+                box.innerHTML = `<div class="ot-report-paper">
+                    <div class="ot-report-bar">
+                        <button type="button" class="soft-btn ghost" data-r="close">${otL('닫기', 'ปิด', 'Close')}</button>
+                        <button type="button" class="soft-btn ghost" data-r="copy">${otL('텍스트 복사', 'คัดลอกข้อความ', 'Copy text')}</button>
+                        <button type="button" class="soft-btn" data-r="print">${otL('인쇄 / PDF', 'พิมพ์ / บันทึก PDF', 'Print / PDF')}</button>
+                    </div>
+                    <p class="ot-report-school">Hongik GeeJ Language School · Chiang Mai</p>
+                    <h2>${title}</h2>
+                    <div class="ot-report-totals">
+                        <div><span>${otL('선생님', 'ครู', 'Teachers')}</span><b>${groups.length}</b></div>
+                        <div><span>${otL('횟수', 'รายการ', 'Sessions')}</span><b>${all.length}</b></div>
+                        <div><span>${otL('인정 시간', 'ชั่วโมง', 'Hours')}</span><b>${otMonthHoursSum(all)}</b></div>
+                        <div class="due"><span>${otL('지급 총액', 'ยอดจ่ายรวม', 'Total to pay')}</span><b>${t('baht')}${otMonthPaySum(all).toLocaleString()}</b></div>
+                    </div>
+                    ${groups.map((g) => `<section><h3><span>${otEsc(g.name)}</span><span>${t('baht')}${otMonthPaySum(g.ots).toLocaleString()}</span></h3>${otTableHtml(g.ots)}</section>`).join('') || `<p class="empty-note">${t('noOt')}</p>`}
+                </div>`;
+                document.body.appendChild(box);
+                const text = [title, ...groups.flatMap((g) => ['', `${g.name} — ${t('baht')}${otMonthPaySum(g.ots).toLocaleString()} (${otMonthHoursSum(g.ots)} h)`,
+                    ...g.ots.map((o, i) => { const r = otParts(o); return `${i + 1}. ${r.date} (${r.day}) ${o.start}–${o.end} · ${r.subject} · ${r.place} · ${t('baht')}${r.pay.toLocaleString()}`; })]),
+                    '', `${otL('지급 총액', 'ยอดจ่ายรวม', 'Total')}: ${t('baht')}${otMonthPaySum(all).toLocaleString()}`].join('\n');
+                box.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const act = e.target.closest('[data-r]')?.dataset.r;
+                    if (act === 'close' || e.target === box) box.remove();
+                    else if (act === 'print') window.print();
+                    else if (act === 'copy') {
+                        try { await navigator.clipboard.writeText(text); e.target.textContent = otL('복사됨', 'คัดลอกแล้ว', 'Copied'); }
+                        catch (_) { e.target.textContent = otL('복사 실패', 'คัดลอกไม่ได้', 'Copy failed'); }
+                    }
+                });
+            }
+
             function renderOtPayBoard(user) {
                 const board = document.getElementById('ot-pay-board');
                 if (!board || !canViewAllOt(user)) return;
@@ -30767,15 +30900,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                     const ots = otEntriesForMonth(tea.id, ym);
                     const total = otMonthPaySum(ots);
                     const hrs = otMonthHoursSum(ots);
-                    const rows = ots.length ? ots.map((o) => {
-                        const h = otPaidHours(o.start, o.end);
-                        const pay = otPayBaht(o.start, o.end, o.rate);
-                        return `<div class="ot-pay-detail-card">
-                            <div class="ot-d-title">${otSourceBadge(o)} ${esc(weekdayLabel(weekdayKeyFromDate(new Date(o.date + 'T00:00:00'))))} ${esc(o.date)} ·  ${esc(o.start)}–${esc(o.end)}</div>
-                            <div class="ot-d-meta">${esc(pickLangText(o, 'subject') || o.subject || '—')}</div>
-                            <div class="ot-d-meta">${t('otHours')}: ${h}h · ${t('otPay')}: ${t('baht')}${pay.toLocaleString()}</div>
-                        </div>`;
-                    }).join('') : `<p class="empty-note">${t('noOt')}</p>`;
+                    const rows = otTableHtml(ots);
                     board.innerHTML = `
                         <div class="ot-pay-panel" style="margin-top:0">
                             <button type="button" class="ot-pay-back" id="ot-pay-back-btn"><i class="ph ph-caret-left"></i> ${t('otPayBack')}</button>
@@ -30786,8 +30911,9 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                             </div>
                             <p class="ot-pay-sub text-xs mb-3">${t('otPayDetail')} (${ym}) · ${t('otHours')}: ${hrs}h · ${t('otRate')}</p>
                             ${rows}
-                            <div class="pay-ok-total"><span>${t('otMonthTotal')} (${ym})</span><span>${t('baht')}${total.toLocaleString()}</span></div>
+                            <button type="button" class="soft-btn ot-report-btn" id="ot-report-btn"><i class="ph ph-file-text"></i> ${otL('요약 보고서 만들기', 'ทำสรุปรายงาน', 'Make summary report')}</button>
                         </div>`;
+                    document.getElementById('ot-report-btn')?.addEventListener('click', () => openOtReport([tea], ym));
                     document.getElementById('ot-pay-back-btn')?.addEventListener('click', () => go({ view: 'list', teacherId: null }, 'ot-pay-slide-back'));
                     document.getElementById('ot-pay-month-sel')?.addEventListener('change', (e) => {
                         go({ month: e.target.value }, 'ot-pay-slide-in');
@@ -30832,8 +30958,10 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                         ${monthBar}
                         <div class="pay-ok-board">${list || `<p class="empty-note">${t('none')}</p>`}</div>
                         <div class="pay-ok-total"><span>${t('payGrandTotal')} (${ym})</span><span>${t('baht')}${payGrand.toLocaleString()}</span></div>
+                        <button type="button" class="soft-btn ot-report-btn" id="ot-report-all"><i class="ph ph-file-text"></i> ${otL('이번 달 전체 요약 보고서', 'ทำสรุปรายงานทั้งเดือน', 'Make month report')}</button>
                         <details class="more-fold"><summary><i class="ph ph-calendar"></i> ${t('otLookback')}</summary><div class="ot-month-board">${monthOverview}</div></details>
                     </div>`;
+                document.getElementById('ot-report-all')?.addEventListener('click', () => openOtReport(teachers, ym));
                 board.querySelectorAll('[data-ot-pay-tea]').forEach((btn) => {
                     btn.addEventListener('click', () => go({ view: 'detail', teacherId: btn.dataset.otPayTea }, 'ot-pay-slide-in'));
                 });
@@ -30869,21 +30997,7 @@ body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-scre
                 const ym = teacherOtYm;
                 const otMonth = otEntriesForMonth(user.id, ym);
                 const otPaySum = otMonthPaySum(otMonth);
-                const rows = otMonth.length ? otMonth.map((o) => {
-                    const hrs = otPaidHours(o.start, o.end);
-                    const pay = otPayBaht(o.start, o.end, o.rate);
-                    const key = `${o.date}|${o.start}|${o.end}|${o.id || ''}`;
-                    const canDel = !isSheetOt(o);
-                    return `<div class="ot-card">
-                        <div>
-                            ${otSourceBadge(o)}
-                            <strong style="margin-left:.4rem">${o.date}</strong>
-                            <div class="meta">${o.start}–${o.end} · ${pickLangText(o, 'subject') || o.subject || ''}</div>
-                            <div class="meta">${t('otHours')}: ${hrs}h · ${t('otPay')}: ${t('baht')}${pay.toLocaleString()}</div>
-                        </div>
-                        ${canDel ? `<button type="button" class="sched-del" data-ot-del-key="${key.replace(/"/g, '')}">${t('delete')}</button>` : ''}
-                    </div>`;
-                }).join('') : `<p class="empty-note">${t('noOt')}</p>`;
+                const rows = otTableHtml(otMonth, (o) => (isSheetOt(o) ? '' : `<button type="button" class="sched-del" data-ot-del-key="${`${o.date}|${o.start}|${o.end}|${o.id || ''}`.replace(/"/g, '')}">${t('delete')}</button>`));
                 listEl.innerHTML = rows;
                 if (totalEl) {
                     totalEl.innerHTML = `<span>${t('otTotal')} ${ym}</span><strong>${t('baht')}${otPaySum.toLocaleString()}</strong>`;
