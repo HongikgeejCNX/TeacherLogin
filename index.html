@@ -11284,8 +11284,8 @@
 
 /* ---- formal, modern look: navy and slate, flat surfaces, quiet motion ---- */
 /* decorations off */
-img[alt="corner flower"], .petal, .leaf, .order-sakura, .attend-sparkles, .teach-pop-decor,
-.tae-body-scene, .soft-logo-scene, .header-shin-decor, .header-shin-bubble, #dash-hangul-mark, .pt-calc-sum-deco, .k-heart,
+img[alt="corner flower"], .dash-body .petal, .dash-body .leaf, .order-sakura, .attend-sparkles, .teach-pop-decor,
+.tae-body-scene, .soft-logo-scene, #dash-hangul-mark, .pt-calc-sum-deco, .k-heart,
 .dash-body [class*="-scene"], .modal [class*="sakura"], .modal [class*="sparkle"] { display: none !important; }
 .dash-body, [class*="theme-"] .dash-body, [class*="theme-"] .dash-body > * { background-image: none !important; }
 html body .dash-body, [class*="theme-"] .dash-body { background-color: transparent !important; }
@@ -11327,20 +11327,43 @@ button:not(:disabled):hover { filter: brightness(1.05); }
 @keyframes fPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) { #dash-hangul-mark { display: none !important; } }
 </style>
+<style id="eunha-front">
+/* Eunha: Shin-chan in front, on its own strip so nothing is covered */
+.dash-shell.is-eunha-shin .tab-panel > .content-card { padding-bottom: 104px !important; }
+.dash-shell.is-eunha-shin .tab-panel > .content-card::after { z-index: 30 !important; right: 10px !important; bottom: 8px !important; width: 74px !important; height: 92px !important; animation-iteration-count: infinite !important; }
+.dash-shell.is-eunha-shin .tab-panel > .content-card > h3::after,
+.dash-shell.is-eunha-shin .tab-panel > .content-card > div:has(> h3:first-child):not(div:has(> h3:first-child) ~ div:has(> h3:first-child)) > h3:first-child::after,
+.dash-shell.is-eunha-shin .tab-panel > .content-card > .order-board-head > div > h3::after,
+.dash-shell.is-eunha-shin .tab-panel > .content-card > .ov-board-head > h3::after { z-index: 31 !important; }
+.dash-shell.is-eunha-shin .tab-panel > .content-card > h3,
+.dash-shell.is-eunha-shin .tab-panel > .content-card > div:has(> h3:first-child),
+.dash-shell.is-eunha-shin .tab-panel > .content-card > .order-board-head,
+.dash-shell.is-eunha-shin .tab-panel > .content-card > .ov-board-head { z-index: 20 !important; overflow: visible; }
+</style>
+<style id="director-menu">
+#dash-tabs > .tab-btn.active, #dash-tabs > .tab-btn.active * { color: #fff !important; -webkit-text-fill-color: #fff; }
+#dash-tabs > .tab-btn.active { background: #1e3a5f !important; }
+.dash-tabs > .tab-btn.tab-more { display: none !important; }
+body:has(#login-screen.hidden-screen) .petal, body:has(#login-screen.hidden-screen) .leaf { display: none !important; }
+.dash-tabs:has(> .tab-more.active) > .tab-btn[data-tab="others"] { outline: 2px solid #1e3a5f; outline-offset: -2px; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.more-item { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem .5rem; border: 1px solid #dbe3f0; border-radius: 14px; background: #fff; color: #1e3a5f; font-weight: 700; cursor: pointer; }
+.more-item i { font-size: 1.7rem; }
+.more-item:hover { box-shadow: 0 8px 18px rgba(30,58,95,.14); transform: translateY(-2px); }
+.more-fold { margin: .8rem 0; border: 1px solid #e2e8f0; border-radius: 12px; padding: .7rem .9rem; background: #fff; }
+.more-fold > summary { cursor: pointer; font-weight: 800; color: #1e3a5f; }
+.more-fold[open] > summary { margin-bottom: .7rem; }
+</style>
 <style id="login-show">
 /* ---- login: full flower frame, sunlit sea ---- */
-#login-screen .panel { width: min(540px, 100%) !important; padding: 4.6rem 4.2rem 5.2rem !important; }
-#login-screen .panel > .dc-corners .dc-c.tl, #login-screen .panel > .dc-corners .dc-c.tr { width: 176px !important; height: 176px !important; top: 0 !important; }
-#login-screen .panel > .dc-corners .dc-c.bl, #login-screen .panel > .dc-corners .dc-c.br { width: 184px !important; height: 184px !important; bottom: 0 !important; }
+#login-screen .panel { width: min(460px, calc(100% - 3rem)) !important; padding: 3.4rem 2.8rem 4.6rem !important; }
+#login-screen .panel > .dc-corners .dc-c.tl, #login-screen .panel > .dc-corners .dc-c.tr { width: 124px !important; height: 124px !important; top: 0 !important; }
+#login-screen .panel > .dc-corners .dc-c.bl, #login-screen .panel > .dc-corners .dc-c.br { width: 128px !important; height: 128px !important; bottom: 0 !important; }
 #login-screen .panel > .dc-corners .dc-c.tl, #login-screen .panel > .dc-corners .dc-c.bl { left: 0 !important; }
-.lg-edge, .lg-screen { position: absolute; display: block; pointer-events: none; background: url('assets/dancheong/corner-flower.svg?v=cluster11') no-repeat center / contain; }
-.lg-edge.warm, .lg-screen.warm { background-image: url('assets/dancheong/corner-flower-bottom.svg?v=hug5'); }
-.lg-screen { width: clamp(130px, 24vw, 340px); aspect-ratio: 1; z-index: 3; animation: lgBreathe 9s ease-in-out infinite; }
-.lg-screen.a { top: 0; left: 0; transform-origin: 0 0; }
-.lg-screen.b { top: 0; right: 0; scale: -1 1; transform-origin: 0 0; animation-delay: -3s; }
-.lg-screen.c { bottom: 0; left: 0; transform-origin: 0 100%; animation-delay: -5s; }
-.lg-screen.d { bottom: 0; right: 0; scale: -1 1; transform-origin: 0 100%; animation-delay: -7s; }
-@keyframes lgBreathe { 0%, 100% { rotate: 0deg; transform: scale(1); } 50% { rotate: 1.4deg; transform: scale(1.06); } }
+.lg-garland { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.lg-bloom { position: absolute; display: block; background: url('assets/dancheong/corner-flower.svg?v=cluster11') no-repeat center / contain; rotate: var(--turn); animation: lgBreathe 8s ease-in-out infinite; }
+.lg-bloom.warm { background-image: url('assets/dancheong/corner-flower-bottom.svg?v=hug5'); }
+@keyframes lgBreathe { 0%, 100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
 #login-screen > .panel { position: relative; z-index: 5; }
 #lang-switch { z-index: 40; }
 .login-sea { height: min(330px, 36vh) !important; background: linear-gradient(to bottom, transparent 8%, rgba(92,160,214,.38) 38%, rgba(30,86,140,.72) 100%); }
@@ -11374,27 +11397,24 @@ button:not(:disabled):hover { filter: brightness(1.05); }
 @keyframes lgFall { to { transform: translate(var(--dx), 110vh) rotate(720deg); opacity: .2; } }
 @media (max-width: 560px) {
     #login-screen .panel { padding: 3.2rem 1.7rem 3.8rem !important; }
-    #login-screen .panel > .dc-corners .dc-c.tl, #login-screen .panel > .dc-corners .dc-c.tr { width: 112px !important; height: 112px !important; }
-    #login-screen .panel > .dc-corners .dc-c.bl, #login-screen .panel > .dc-corners .dc-c.br { width: 116px !important; height: 116px !important; }
-    .lg-edge { scale: .7; } #login-screen h1 { font-size: clamp(1.15rem, 6.2vw, 1.6rem) !important; white-space: nowrap; }
+    #login-screen .panel > .dc-corners .dc-c.tl, #login-screen .panel > .dc-corners .dc-c.tr { width: 84px !important; height: 84px !important; }
+    #login-screen .panel > .dc-corners .dc-c.bl, #login-screen .panel > .dc-corners .dc-c.br { width: 88px !important; height: 88px !important; }
+    #login-screen h1 { font-size: clamp(1.15rem, 6.2vw, 1.6rem) !important; white-space: nowrap; }
     .lg-sun { width: 80px; height: 80px; }
 }
-@media (prefers-reduced-motion: reduce) { .lg-screen, .lg-sun, .lg-sun::before, #login-screen .panel *, #login-screen h1 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lg-bloom, .lg-sun, .lg-sun::before, #login-screen .panel *, #login-screen h1 { animation: none !important; } }
 </style>
 <style id="rolling-days">
-#room-tt-board .room-tt-grid { min-width: 0 !important; grid-template-columns: 3.4rem repeat(3, minmax(0, 1fr)) !important; }
-.rt-days { flex: 0 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; margin: .6rem 0; padding: 4px 2px; }
-@media (max-width: 560px) { .rt-days { gap: .2rem; } .rt-day { padding: .4rem 0 !important; border-radius: .6rem !important; } .rt-day b { font-size: .66rem !important; } .rt-day span { font-size: .62rem !important; } }
-.rt-day { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .5rem .2rem; border: 1.5px solid #dbe3f0; border-radius: .9rem; background: #fff; color: #1e3a5f; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-.rt-day:hover { transform: translateY(-2px); }
-.rt-day b { font-size: .82rem; white-space: nowrap; }
-.rt-day span { font-size: .72rem; color: #64748b; }
-.rt-day em { font-style: normal; font-size: .7rem; font-weight: 700; min-width: 1.35rem; border-radius: 1rem; background: #eef2f9; text-align: center; }
-.rt-day.is-today { border-color: #c9657a; }
-.rt-day.is-past { background: #f1f5f9; color: #94a3b8; }
-.rt-day.is-on { background: linear-gradient(135deg, #1e3a5f, #6d5a96); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(30,58,95,.28); }
-.rt-day.is-on span { color: #e2e8f0; }
-.rt-day.is-on em { background: rgba(255,255,255,.25); }
+/* the whole teaching day is visible without scrolling inside the table */
+.tab-panel[data-panel="rooms"] .room-tt-scroll { flex: 0 0 auto !important; min-height: 0 !important; max-height: none !important; }
+.room-tt-grid { grid-auto-rows: minmax(2.15rem, auto) !important; }
+@media (min-width: 1000px) { .room-tt-grid { min-width: 0 !important; grid-template-columns: 3.2rem repeat(21, minmax(0, 1fr)) !important; } }
+</style>
+<style id="chat-reacts">
+/* emoji buttons appear only after holding a message */
+.help-reacts .help-react-btn { display: none; }
+.help-bubble.picking .help-react-btn { display: inline-block; font-size: 1.15rem; padding: .25rem .55rem; }
+.help-bubble { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 </style>
 </head>
 <body>
@@ -11808,7 +11828,18 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 </div>
                 <div>
                     <label class="sched-label" data-i18n="otSubject">วิชา / งาน</label>
-                    <input type="text" id="ot-subject" class="sched-text" data-i18n-placeholder="otSubject" placeholder="วิชา / งาน">
+                    <select id="ot-subject" class="sched-select">
+                        <option>ภาษาเกาหลี: พื้นฐาน</option><option>ภาษาเกาหลี: สนทนา</option><option>ภาษาเกาหลี: ติวสอบ TOPIK</option>
+                        <option>ภาษาอังกฤษ: สนทนา</option><option>ภาษาอังกฤษ: ธุรกิจ</option><option>ภาษาอังกฤษ: ติวสอบ TOEIC</option>
+                        <option>ภาษาไทย: สนทนา</option><option>ภาษาไทย: การอ่าน-เขียน</option><option>ภาษาไทย: ภาษาไทยธุรกิจ</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="sched-label">สถานที่สอน · 장소</label>
+                    <select id="ot-place" class="sched-select">
+                        <option value="site">ห้องสอนสดที่สถาบัน (฿300/ชม.)</option>
+                        <option value="online">สอนออนไลน์ที่บ้าน (฿200/ชม.)</option>
+                    </select>
                 </div>
                 <div>
                     <label class="sched-label" data-i18n="timeStart">เวลาเริ่ม</label>
@@ -14148,6 +14179,9 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 roomTtFocusHint: '클릭하면 이 선생님 수업만 강조',
                 roomTtLive: '시간표 실시간 업데이트',
                 roomTtThisWeek: '오늘로',
+                tabMore: '더보기',
+                tabExpense: '비용 요약',
+                tapForDetail: '눌러서 자세히 보기',
                 roomTtToday: '오늘',
                 roomTtPickMonth: '월 선택',
                 roomTtLookback: '보관 8개월 · 미리보기 6개월',
@@ -15127,6 +15161,9 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 roomTtFocusHint: 'คลิกเพื่อเน้นตารางครูคนนี้',
                 roomTtLive: 'อัปเดตตารางแบบเรียลไทม์',
                 roomTtThisWeek: 'กลับไปวันนี้',
+                tabMore: 'เพิ่มเติม',
+                tabExpense: 'ค่าใช้จ่าย',
+                tapForDetail: 'กดดูรายละเอียด',
                 roomTtToday: 'วันนี้',
                 roomTtPickMonth: 'เลือกเดือน',
                 roomTtLookback: 'เก็บ 8 เดือน · ดูล่วงหน้า 6 เดือน',
@@ -16106,6 +16143,9 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 roomTtFocusHint: 'Click to highlight this teacher’s bookings',
                 roomTtLive: 'Update timetable live',
                 roomTtThisWeek: 'Back to today',
+                tabMore: 'More',
+                tabExpense: 'Expenses',
+                tapForDetail: 'tap for details',
                 roomTtToday: 'Today',
                 roomTtPickMonth: 'Pick month',
                 roomTtLookback: '8 mo stored · 6 mo ahead',
@@ -20477,7 +20517,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
             return !!(user && (user.role === 'director' || user.role === 'admin'));
         }
         function isOtEligibleTeacher(id) {
-            return id === 'taehyun' || id === 'eunha' || id === 'sua' || id === 'saeroi';
+            return id === 'taehyun' || id === 'eunha' || id === 'sua' || id === 'sol' || id === 'saeroi';
         }
         function isPartTimeTeacher(uOrId) {
             const id = (uOrId && typeof uOrId === 'object') ? uOrId.id : uOrId;
@@ -20526,9 +20566,14 @@ button:not(:disabled):hover { filter: brightness(1.05); }
             if (o.auto || o.source === 'attendance') return `<span class="ot-tag" style="background:#dcfce7;color:#166534">${t('otAutoBadge')}</span>`;
             return `<span class="ot-tag" style="background:#ffedd5;color:#9a3412">${t('otReportBadge')}</span>`;
         }
+        function solOtEntries() {
+            return (loadPartTime().records || [])
+                .filter((r) => r && r.teacherId === 'parttime' && r.date && r.start && r.end)
+                .map((r) => ({ date: r.date, start: r.start, end: r.end, rate: r.rate, source: 'sheet', fromSheet: true,
+                    subject: r.place === 'online' ? 'OT · ออนไลน์' : 'OT · สอนที่สถาบัน' }));
+        }
         function otEntriesForMonth(teacherId, ym) {
-            return loadOT(teacherId)
-                .filter(isTeacherReportedOt)
+            return (teacherId === 'sol' ? solOtEntries() : loadOT(teacherId).filter(isTeacherReportedOt))
                 .filter((o) => String(o.date || '').startsWith(ym))
                 .slice()
                 .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.start).localeCompare(String(b.start)));
@@ -21750,27 +21795,15 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 const locAt = String((loc && loc.updatedAt) || '');
                 const remItems = normalizeOtList(rem);
                 const locItems = normalizeOtList(loc);
-                const remManual = remItems.filter((o) => !isSheetOt(o));
-                const locManual = locItems.filter((o) => !isSheetOt(o));
-                const remSheet = remItems.filter(isSheetOt);
-                const locSheet = locItems.filter(isSheetOt);
-                // Manual OT: normal updatedAt winner
-                let manual = locManual;
-                if (!loc || (remAt && remAt > locAt) || (!locAt && remAt)) manual = remManual;
-                // Sheet OT is owned by live XLSX parse — prefer the richer set so a stale 1-row
-                // Supabase copy cannot wipe a fresh 4-row sheet sync (or vice versa after migrate).
-                let sheet = locSheet;
-                if (remSheet.length > locSheet.length) sheet = remSheet;
-                else if (locSheet.length > remSheet.length) sheet = locSheet;
-                else if (remAt && remAt > locAt) sheet = remSheet;
-                const items = manual.concat(sheet).sort((a, b) =>
+                const remoteWins = !loc || (remAt && remAt > locAt) || (!locAt && remAt);
+                const items = (remoteWins ? remItems : locItems).slice().sort((a, b) =>
                     String(a.date).localeCompare(String(b.date)) || String(a.start || '').localeCompare(String(b.start || ''))
                 );
                 const nextAt = remAt && remAt > locAt ? remAt : (locAt || remAt || new Date().toISOString());
                 const prev = normalizeOtList(out[userId]);
                 const same = prev.length === items.length && prev.every((o, i) => {
                     const c = items[i] || {};
-                    return o.date === c.date && o.start === c.start && o.end === c.end && (o.source || '') === (c.source || '');
+                    return o.date === c.date && o.start === c.start && o.end === c.end && (o.source || '') === (c.source || '') && (o.subject || '') === (c.subject || '') && (o.place || '') === (c.place || '');
                 });
                 if (!same) {
                     out[userId] = { items, updatedAt: nextAt };
@@ -29686,7 +29719,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 const pageDays = roomTtWeekDates(roomTtWeekOffset);
                 const today = todayKey();
                 roomTtDayIdx = Math.max(0, Math.min(6, roomTtDayIdx));
-                const days = [pageDays[roomTtDayIdx]];
+                const days = pageDays;
                 const canBook = user.role === 'teacher' || user.role === 'director' || user.role === 'admin';
                 const dayNames = lang === 'th'
                     ? ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']
@@ -29847,7 +29880,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                                     <span class="rt-range-hint">${esc(t('roomTtMonthOpen'))}</span>
                                 </button>
                                 <button type="button" class="soft-btn ghost" id="room-tt-next" aria-label="next" ${canGoNext ? '' : 'disabled'}><i class="ph ph-caret-right"></i></button>
-                                ${roomTtWeekOffset !== 0 || roomTtDayIdx !== 0 ? `<button type="button" class="soft-btn ghost" id="room-tt-today">${esc(t('roomTtThisWeek'))}</button>` : ''}
+                                ${roomTtWeekOffset !== 0 ? `<button type="button" class="soft-btn ghost" id="room-tt-today">${esc(t('roomTtThisWeek'))}</button>` : ''}
                             </div>
                         </div>
                         <div class="room-tt-monthbar">
@@ -29856,16 +29889,6 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                             <button type="button" class="soft-btn ghost" id="room-tt-month-open">${esc(t('roomTtMonthOpen'))}</button>
                         </div>
                         <div class="room-tt-legend">${legend}</div>
-                        <div class="rt-days">${pageDays.map((d, i) => {
-                            const key = dateKeyFromDate(d);
-                            const n = Object.values(store.blocks || {}).filter((b) => b && b.date === key && !b.isBreak && !roomTtReleasesOccupancy(b)).length;
-                            const cls = `rt-day${i === roomTtDayIdx ? ' is-on' : ''}${key === today ? ' is-today' : key < today ? ' is-past' : ''}`;
-                            return `<button type="button" class="${cls}" data-rt-day="${i}" aria-pressed="${i === roomTtDayIdx}">
-                                <b>${esc(key === today ? t('roomTtToday') : dayNames[(d.getDay() + 6) % 7])}</b>
-                                <span>${d.getDate()}/${d.getMonth() + 1}</span>
-                                <em>${n}</em>
-                            </button>`;
-                        }).join('')}</div>
                         <div class="room-tt-scroll">
                             <div class="room-tt-grid">${headCells}${body}</div>
                         </div>
@@ -30683,6 +30706,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 ensureAutoOtSynced();
                 // Overtime-only staff from the Over Time sheet; they have no portal login
                 const teachers = teacherAccounts().filter((tea) => isOtEligibleTeacher(tea.id)).concat([
+                    { id: 'sol', role: 'teacher', nameKo: '솔 선생님', nameEn: 'Teacher Sol', nameTh: 'คุณครูโซล' },
                     { id: 'saeroi', role: 'teacher', nameKo: '새로이 선생님', nameEn: 'Teacher Saeroi', nameTh: 'คุณครูแซรอยด์' }
                 ]);
                 if (!otPayNav.month) otPayNav.month = todayKey().slice(0, 7);
@@ -30720,7 +30744,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                         const h = otPaidHours(o.start, o.end);
                         const pay = otPayBaht(o.start, o.end, o.rate);
                         return `<div class="ot-pay-detail-card">
-                            <div class="ot-d-title">${otSourceBadge(o)} ${esc(o.date)} · ${esc(o.start)}–${esc(o.end)}</div>
+                            <div class="ot-d-title">${otSourceBadge(o)} ${esc(weekdayLabel(weekdayKeyFromDate(new Date(o.date + 'T00:00:00'))))} ${esc(o.date)} ·  ${esc(o.start)}–${esc(o.end)}</div>
                             <div class="ot-d-meta">${esc(pickLangText(o, 'subject') || o.subject || '—')}</div>
                             <div class="ot-d-meta">${t('otHours')}: ${h}h · ${t('otPay')}: ${t('baht')}${pay.toLocaleString()}</div>
                         </div>`;
@@ -30779,10 +30803,9 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     <div class="ot-pay-panel" style="margin-top:0">
                         <h3 class="ot-pay-head"><i class="ph ph-currency-circle-dollar"></i> ${t('payThisMonth')}</h3>
                         ${monthBar}
-                        <p class="admin-label" style="margin:.35rem 0 .4rem">${t('otLookback')}</p>
-                        <div class="ot-month-board">${monthOverview}</div>
                         <div class="pay-ok-board">${list || `<p class="empty-note">${t('none')}</p>`}</div>
                         <div class="pay-ok-total"><span>${t('payGrandTotal')} (${ym})</span><span>${t('baht')}${payGrand.toLocaleString()}</span></div>
+                        <details class="more-fold"><summary><i class="ph ph-calendar"></i> ${t('otLookback')}</summary><div class="ot-month-board">${monthOverview}</div></details>
                     </div>`;
                 board.querySelectorAll('[data-ot-pay-tea]').forEach((btn) => {
                     btn.addEventListener('click', () => go({ view: 'detail', teacherId: btn.dataset.otPayTea }, 'ot-pay-slide-in'));
@@ -32296,11 +32319,59 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 return { ok: false, error: 'bad_json' };
             }
         }
+        /* facts the AI helper (and its offline fallback) may use; respects the signed-in account */
+        function helpScheduleLines(user, days) {
+            const lines = [];
+            const all = user.role !== 'teacher';
+            for (let i = 0; i < days; i++) {
+                const d = addDaysDate(currentMondayDate(), i);
+                const key = dateKeyFromDate(d);
+                const rows = Object.values(loadRoomTimetable().blocks || {})
+                    .filter((b) => b && b.date === key && !b.isBreak && !roomTtReleasesOccupancy(b) && (all || b.teacherId === user.id))
+                    .sort((a, b) => String(a.start).localeCompare(String(b.start)));
+                lines.push(`${weekdayLabel(weekdayKeyFromDate(d))} ${key}: ` + (rows.length
+                    ? rows.map((b) => `${b.start}-${b.end} ${shortTeacherLabel(b.teacherId)} ${b.title || ''} (${b.room})`).join('; ')
+                    : '-'));
+            }
+            return lines;
+        }
+        function helpOtLines(user) {
+            const ym = todayKey().slice(0, 7);
+            const ids = user.role === 'director' || user.role === 'admin' ? ['taehyun', 'eunha', 'sua', 'sol', 'saeroi']
+                : isOtEligibleTeacher(user.id) ? [user.id] : [];
+            return ids.map((id) => {
+                const list = otEntriesForMonth(id, ym);
+                return `OT ${ym} ${shortTeacherLabel(id) || id}: ${list.length} times, ${otMonthHoursSum(list)} h, ${otMonthPaySum(list)} THB`;
+            });
+        }
+        function helpSystemFacts(user) {
+            if (!user) return '';
+            const director = user.role === 'director';
+            return [
+                `Today is ${todayKey()}. Signed-in user: ${displayName(user)} (${user.role}).`,
+                director
+                    ? 'Director tabs: today board, room timetable, assign task, leave requests, expenses, More (class cancel reports, order read status, all students, part-time calculator, emergency contacts, attendance, sales, waiting list, textbooks).'
+                    : 'Teacher tabs: today, room timetable, head orders, teaching log and students, holidays/leave, emergency, all students, OT, other.',
+                'Room timetable shows 7 days starting today, rooms 1-3, 10:00-22:00. Tap + to book, tap a booking to change or cancel; arrows show other weeks.',
+                'OT: report in the OT tab (date, subject, place, start, end). Counted from 19:00. At school 300 THB/hour, online 200 THB/hour. Teacher Sol logs work in the part-time tab.',
+                'Work days: Taehyun and Eunha Friday-Tuesday, Sua Wednesday-Sunday.',
+                'Timetable:', ...helpScheduleLines(user, 7),
+                ...helpOtLines(user)
+            ].join('\n');
+        }
+        function helpDataAnswer(user, text) {
+            if (!user) return '';
+            if (/ตาราง|สอน|คลาส|schedule|class|timetable|수업|시간표/i.test(text)) return helpScheduleLines(user, 3).join('\n');
+            if (/\bot\b|โอที|ล่วงเวลา|overtime|초과|근무 수당/i.test(text)) return helpOtLines(user).join('\n');
+            return '';
+        }
         async function askGeminiViaProxy(message, { history, role, roleGuide } = {}) {
             const url = getGeminiProxyUrl();
             if (!url) return { ok: false, error: 'no_proxy' };
             // text/plain avoids CORS preflight; Apps Script still parses JSON body.
             // Do NOT use application/json (preflight fails on script.google.com).
+            const sb = await ensureSupabaseClient();
+            const session = sb ? (await sb.auth.getSession()).data?.session : null;
             const res = await fetch(url, {
                 method: 'POST',
                 mode: 'cors',
@@ -32313,7 +32384,9 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     history: history || helpGeminiHistoryForApi(),
                     lang,
                     role: role || (currentUser && currentUser.role) || '',
-                    roleGuide: roleGuide || helpRoleGuide(currentUser)
+                    roleGuide: roleGuide || helpRoleGuide(currentUser),
+                    systemHint: helpSystemFacts(currentUser),
+                    token: session?.access_token || ''
                 })
             });
             const raw = await res.text();
@@ -32766,6 +32839,8 @@ button:not(:disabled):hover { filter: brightness(1.05); }
             helpAiLog.push({ kind: 'me', text });
             if (input) input.value = '';
             const localAns = helpAiAnswer(currentUser, text);
+            const dataAns = helpDataAnswer(currentUser, text);
+            if (dataAns) localAns.text = dataAns;
             helpAiLog.push({ kind: 'ai', text: t('helpThinking'), pending: true });
             helpAiBusy = true;
             renderHelpAiMessages();
@@ -32832,17 +32907,6 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 byName: displayName(currentUser),
                 byRole: currentUser.role,
                 text
-            });
-            helpPushMessage(live.id, {
-                kind: 'ai',
-                byId: 'ai',
-                byName: 'AI',
-                byRole: 'ai',
-                text: lang === 'th'
-                    ? 'สรุปให้หัวหน้า: ข้อความจากครู/พนักงานด้านบน · ตรวจสิทธิ์บัญชีและแนะนำขั้นตอนได้ในแท็บ AI'
-                    : lang === 'en'
-                        ? 'AI note for head: message from staff above — use AI tab for guided steps'
-                        : 'AI 메모: 위 직원 메시지 · 절차는 AI 탭 안내 참고'
             });
             if (input) input.value = '';
             renderHelpHeadThread();
@@ -32917,7 +32981,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
             if (!live || !(live.messages || []).length) {
                 box.innerHTML = `<div class="help-bubble ai">${helpEsc(lang === 'th' ? 'พิมพ์ข้อความส่วนตัวถึงหัวหน้าได้ที่นี่ · AI ยังช่วยตอบในแท็บ AI ได้' : lang === 'en' ? 'Write a private message to the head here. Use the AI tab for how-to help.' : '여기에 원장 개인 메시지를 보내세요. 사용법은 AI 탭을 이용하세요.')}</div>`;
             } else {
-                box.innerHTML = live.messages.map((m) => {
+                box.innerHTML = live.messages.filter((m) => m.kind !== 'ai').map((m) => {
                     const cls = m.kind === 'user' ? 'me' : m.kind === 'head' ? 'head' : 'ai';
                     const who = m.kind === 'user' ? (lang === 'th' ? 'คุณ' : lang === 'en' ? 'You' : '나')
                         : m.kind === 'head' ? (lang === 'th' ? 'หัวหน้า' : lang === 'en' ? 'Head' : '원장')
@@ -32954,7 +33018,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     doneBtn.textContent = t('helpMarkDone');
                 }
                 const box = document.getElementById('help-inbox-msgs');
-                box.innerHTML = (th.messages || []).map((m) => {
+                box.innerHTML = (th.messages || []).filter((m) => m.kind !== 'ai').map((m) => {
                     // Inbox (head/director): staff messages incoming, our replies as "me"
                     const cls = m.kind === 'head' ? 'me' : m.kind === 'user' ? 'head' : 'ai';
                     const who = m.byName || m.kind;
@@ -33140,8 +33204,12 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     ? fin.incomeUpdatedAt.slice(0, 16).replace('T', ' ')
                     : '—';
 
+                const more = [['cancels', 'cancelInbox', 'ph-calendar-x'], ['orders', 'readStatus', 'ph-checks'], ['students', 'tabStudents', 'ph-users-three'],
+                    ['ptcalc', 'tabPtCalc', 'ph-calculator'], ['emergency', 'tabEmergency', 'ph-first-aid']];
+
                 return `<div class="tab-panel" data-panel="others"><div class="content-card compact-card">
-                    <p class="admin-label" style="margin-top:0">${t('othersSecDaily')}</p>
+                    <div class="more-grid">${more.map(([id, key, icon]) => `<button type="button" class="more-item" data-goto-tab="${id}"><i class="ph ${icon}"></i><span>${t(key)}</span></button>`).join('')}</div>
+                    <p class="admin-label">${t('othersSecDaily')}</p>
                     <div id="attend-stats-board"></div>
 
                     <p class="admin-label">${t('othersSecStudents')}</p>
@@ -33152,7 +33220,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
 
                     <p class="admin-label">${t('othersSecSchool')}</p>
                     <div id="textbook-board"></div>
-                    ${heading('ph-chart-bar','schoolSummary')}
+                    <details class="more-fold"><summary><i class="ph ph-chart-bar"></i> ${t('schoolSummary')} · ${t('tapForDetail')}</summary>
                     <div class="dir-fin-grid">
                         <div class="dir-fin-card enroll">
                             <div class="fk">${t('enrollTotal')}</div>
@@ -33176,6 +33244,7 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                         </div>
                     </div>
 
+                    </details>
                     <p class="admin-label">${t('othersSecHeavy')}</p>
                     <div id="week-class-board"></div>
                     <p class="admin-label">${t('othersSecAccount')}</p>
@@ -33327,8 +33396,10 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     ? loadLeaveRequests().filter((L) => L.status === 'pending').length
                     : 0;
                 const nav = document.getElementById('dash-tabs');
+                const mainTabs = user.role === 'director' ? ['overview', 'rooms', 'assign', 'leave', 'otpay', 'others'] : null;
+                if (mainTabs) tabs = tabs.map((tb) => tb.id === 'otpay' ? { ...tb, label: t('tabExpense') } : tb.id === 'others' ? { ...tb, label: t('tabMore') } : tb);
                 nav.innerHTML = tabs.map(tb => `
-                    <button type="button" class="tab-btn${tb.id === 'leave' && pendingLeaveAlertN ? ' has-leave-alert' : ''}" data-tab="${tb.id}">
+                    <button type="button" class="${mainTabs && !mainTabs.includes(tb.id) ? 'tab-more ' : ''}tab-btn${tb.id === 'leave' && pendingLeaveAlertN ? ' has-leave-alert' : ''}" data-tab="${tb.id}">
                         <span><i class="ph ${tb.icon} mr-1"></i>${tb.label}${tb.id === 'leave' && pendingLeaveAlertN ? ` · ${pendingLeaveAlertN}` : ''}</span>
                     </button>`).join('');
                 nav.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
@@ -36938,7 +37009,8 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                     const n = new Date();
                     dateEl.value = `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
                 }
-                document.getElementById('ot-subject').value = '';
+                document.getElementById('ot-subject').selectedIndex = 0;
+document.getElementById('ot-place').value = 'site';
                 document.getElementById('ot-msg').textContent = '';
                 openTeachPop(otModal);
             }
@@ -36965,7 +37037,8 @@ button:not(:disabled):hover { filter: brightness(1.05); }
                 }
                 if (!confirm(t('otSendConfirmAsk'))) return;
                 const list = loadOT(currentUser.id);
-                const stamped = stampLangText({ id: 'OT' + Date.now(), date, start, end, source: 'report', auto: false }, 'subject', subject);
+                const place = document.getElementById('ot-place').value;
+const stamped = stampLangText({ id: 'OT' + Date.now(), date, start, end, place, rate: place === 'online' ? PT_ONLINE_RATE : PT_RATE, source: 'report', auto: false }, 'subject', subject);
                 list.push(stamped);
                 list.sort((a, b) => String(a.date).localeCompare(String(b.date)) || a.start.localeCompare(b.start));
                 saveOT(currentUser.id, list);
@@ -38257,6 +38330,10 @@ button:not(:disabled):hover { filter: brightness(1.05); }
     </script>
 
 <script>
+document.addEventListener('click', (e) => {
+    const go = e.target.closest?.('[data-goto-tab]');
+    if (go) document.querySelector(`#dash-tabs [data-tab="${go.dataset.gotoTab}"]`)?.click();
+});
 /* login scene: flower frame, sun glints on the water, petals on the way in */
 (() => {
     const screen = document.getElementById('login-screen');
@@ -38272,15 +38349,30 @@ button:not(:disabled):hover { filter: brightness(1.05); }
         parent.appendChild(el);
         return el;
     };
-    ['a', 'b', 'c warm', 'd warm'].forEach((c) => add(screen, 'lg-screen ' + c));
-    // smaller sprays along the edges, so the card frame is full all the way round
-    const frame = panel.querySelector('.dc-corners');
-    const size = 102;
-    [['top', 0, 33, 45], ['top', 0, 67, 45], ['bottom', 0, 33, 225], ['bottom', 0, 67, 225],
-     ['left', 0, 36, -45], ['left', 0, 64, -45], ['right', 0, 36, 135], ['right', 0, 64, 135]].forEach(([side, off, at, turn], i) => {
-        const along = side === 'top' || side === 'bottom' ? 'left' : 'top';
-        add(frame, 'lg-edge' + (i % 2 ? ' warm' : ''), { width: size + 'px', height: size + 'px', [side]: (off - 32) + 'px', [along]: `calc(${at}% - ${size / 2}px)`, rotate: turn + 'deg' });
-    });
+    const garland = add(screen, 'lg-garland');
+    const bloom = (x, y, size, turn, warm) => {
+        const el = add(garland, 'lg-bloom' + (warm ? ' warm' : ''), { left: x + 'px', top: y + 'px', width: size + 'px', height: size + 'px' });
+        el.style.setProperty('--turn', turn + 'deg');
+        el.style.animationDelay = (-Math.random() * 8) + 's';
+        el.style.animationDuration = (6 + Math.random() * 4) + 's';
+    };
+    const grow = () => {
+        garland.textContent = '';
+        const W = innerWidth, H = innerHeight;
+        const s = W < 560 ? 66 : W < 1000 ? 112 : 150;
+        const step = s * .52;
+        const sz = (i) => s * (i % 3 === 0 ? 1.12 : i % 3 === 1 ? .84 : .96);
+        for (let i = 0, x = 0; x <= W; i++, x += step) bloom(x - sz(i) / 2, -sz(i) * .14, sz(i), 45, i % 2);
+        for (let i = 0, y = step; y <= H - step; i++, y += step) {
+            bloom(-sz(i) * .25, y - sz(i) / 2, sz(i) * .9, -45, (i + 1) % 2);
+            bloom(W - sz(i) * .65, y - sz(i) / 2, sz(i) * .9, 135, i % 2);
+        }
+        bloom(-s * .12, H - s * 1.3, s * 1.5, -90, true);
+        bloom(W - s * 1.38, H - s * 1.3, s * 1.5, 180, true);
+    };
+    grow();
+    let tmr;
+    addEventListener('resize', () => { clearTimeout(tmr); tmr = setTimeout(grow, 200); });
     add(screen, 'lg-sun');
     if (!sea) return;
     const cv = document.createElement('canvas');
@@ -38334,6 +38426,24 @@ button:not(:disabled):hover { filter: brightness(1.05); }
         }
         wasHidden = hidden;
     }).observe(screen, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script>
+/* hold a chat message for 3 seconds to choose an emoji */
+(() => {
+    let timer = 0, from = null;
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    document.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest?.('.help-react-btn')) document.querySelectorAll('.help-bubble.picking').forEach((b) => b.classList.remove('picking'));
+        const bubble = e.target.closest?.('.help-bubble');
+        if (!bubble || !bubble.querySelector('.help-reacts') || e.target.closest('button')) return;
+        stop();
+        from = { x: e.clientX, y: e.clientY };
+        timer = setTimeout(() => { bubble.classList.add('picking'); navigator.vibrate?.(30); }, 3000);
+    }, true);
+    document.addEventListener('pointermove', (e) => { if (timer && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 12) stop(); }, true);
+    ['pointerup', 'pointercancel', 'scroll'].forEach((n) => document.addEventListener(n, stop, true));
+    document.addEventListener('contextmenu', (e) => { if (e.target.closest?.('.help-bubble')) e.preventDefault(); });
 })();
 </script>
 </body>
