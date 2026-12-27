@@ -5813,6 +5813,21 @@
         }
         .attend-graph-notice .dn-title { font-weight: 850; font-size: 1.05rem; color: #0f172a; }
         .attend-graph-notice .dn-meta { font-size: .78rem; color: #64748b; margin-top: .2rem; }
+        .as-wrap { margin: .6rem 0 1rem; display: grid; gap: .5rem; min-width: 0; }
+        .as-overall { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap;
+            padding: .8rem 1rem; border-radius: 20px; background: linear-gradient(135deg, #ffe4ef, #e6f0ff); color: #6b2145; font-weight: 700; }
+        .as-overall strong { font-size: 1.7rem; }
+        .as-scroll { overflow-x: auto; border-radius: 16px; border: 1px solid #f7d5e3; background: #fff; }
+        .as-table { width: 100%; border-collapse: collapse; font-size: .76rem; text-align: center; color: #334155; }
+        .as-table th, .as-table td { padding: .45rem .35rem; border-bottom: 1px solid #fbe7ef; white-space: nowrap; }
+        .as-table tbody th { text-align: left; position: sticky; left: 0; background: #fff; }
+        .as-table .as-total { font-weight: 800; font-size: .9rem; }
+        .as-table small { display: block; font-weight: 500; font-size: .65rem; color: #94a3b8; }
+        .as-day { display: flex; gap: .6rem; align-items: flex-start; font-size: .8rem; color: #475569; padding: .3rem 0; }
+        .as-day b { flex: 0 0 5.6rem; }
+        .as-day div { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+        .as-chip { padding: .1rem .55rem; border-radius: 999px; background: #fdeef5; color: #9d2b63; }
+        .as-none { color: #cbd5e1; }
         .attend-graph-notice .dn-count {
             font-weight: 850; font-size: .95rem; color: #fff;
             background: #2563eb; border-radius: .55rem; padding: .4rem .7rem; white-space: nowrap;
@@ -11248,6 +11263,81 @@
             animation-play-state: paused !important;
         }
     </style>
+<style id="formal-look">
+/* popups always stay inside the screen and scroll instead of squashing */
+.modal .modal-box { max-height: calc(100dvh - 1.5rem); max-width: calc(100vw - 1rem); overflow-x: hidden; overflow-y: auto !important; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.modal .modal-box > * { min-width: 0; }
+#attend-modal .modal-box > #attend-modal-clock { position: static; transform: none; align-self: center; width: max-content; margin: 0 auto .45rem; display: block; }
+#attend-modal .modal-box > #attend-modal-list, #attend-modal .modal-box > * { flex-shrink: 0; }
+#attend-modal-list { max-height: none; overflow: visible; }
+
+.pt-extra { display: grid; gap: .4rem; margin: .7rem 0; text-align: left; }
+.pt-stu-ticks { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .8rem; color: #64748b; max-height: 9rem; overflow-y: auto; }
+.pt-tick { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .7rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; cursor: pointer; }
+.pt-students { margin: .9rem 0; padding: .8rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+.pt-students h4 { margin: 0 0 .5rem; color: #1e293b; }
+.pt-stu-add { display: flex; gap: .4rem; margin-bottom: .5rem; }
+.pt-stu-add input { flex: 1; min-width: 0; }
+.pt-stu-add button { flex: 0 0 auto; }
+.pt-students .as-table td { white-space: normal; }
+
+
+/* ---- formal, modern look: navy and slate, flat surfaces, quiet motion ---- */
+/* decorations off */
+img[alt="corner flower"], .petal, .leaf, .order-sakura, .attend-sparkles, .teach-pop-decor, .login-sea-sparkles,
+.tae-body-scene, .soft-logo-scene, .header-shin-decor, .header-shin-bubble, #dash-hangul-mark, .pt-calc-sum-deco, .k-heart,
+[class*="-scene"], [class*="sakura"], [class*="sparkle"] { display: none !important; }
+.dash-body, [class*="theme-"] .dash-body, [class*="theme-"] .dash-body > * { background-image: none !important; }
+html body .dash-body, [class*="theme-"] .dash-body { background-color: transparent !important; }
+body { background: linear-gradient(135deg, #fbeef1 0%, #eef1fb 48%, #ecf6f1 100%) fixed; }
+.dash-body *, .dash-body *::before, .dash-body *::after, .modal *, .modal *::before, .modal *::after { animation-iteration-count: 1 !important; text-shadow: none !important; }
+.login-sea-wave { opacity: .55; }
+.animate-spin, [class*="spin"], [class*="spin"]::before { animation-iteration-count: infinite !important; }
+.dash-header, [class*="theme-"] .dash-header { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, #c9657a, #8e86c4, #5f8a72, #b08d57) border-box !important; border: 2px solid transparent !important; box-shadow: 0 1px 3px rgba(15,23,42,.06) !important; }
+.dash-header::before, .dash-header::after, .modal-box::before, .modal-box::after, .soft-btn::after,
+.content-card::before, .content-card::after, .stat-card::before, .stat-card::after { display: none !important; }
+.content-card, .stat-card, .week-chart, [class*="theme-"] .content-card, [class*="theme-"] .stat-card,
+.attend-stats-notice, .attend-graph-notice, .attend-graph-block, .attend-row, .pay-ok-card, .ot-card, .ot-pay-panel, .pt-students, .pt-calc-sum, .as-overall {
+    background: #fff !important; border-color: #e2e8f0 !important; border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06) !important; color: #1e293b; }
+.pt-calc-sum *, .as-overall * { color: #1e293b !important; }
+.modal .modal-box, .modal.open .modal-box, #attend-modal.open .modal-box {
+    background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 14px !important;
+    box-shadow: 0 20px 50px rgba(15,23,42,.22) !important; }
+.modal.open .modal-box { animation: fPop .2s ease-out both !important; }
+h1, h2, h3, h4, .dn-title, [class*="theme-"] h3 { color: #0f172a !important; letter-spacing: -.01em; }
+.soft-btn, [class*="theme-"] .soft-btn, .pt-add-primary, #attend-modal.open #attend-modal-save.soft-btn, #device-form button, #login-form button[type="submit"], form button[type="submit"] {
+    background: linear-gradient(120deg, #1e3a5f, #3d5a8a 55%, #6a5a92) !important; color: #fff !important; border: 1px solid transparent !important; border-radius: 10px !important;
+    box-shadow: none !important; animation: none !important; }
+.soft-btn.ghost, [class*="theme-"] .soft-btn.ghost { background: #fff !important; color: #1e3a5f !important; border-color: #cbd5e1 !important; }
+.tab-btn, [class*="theme-"] .tab-btn { border-radius: 10px !important; box-shadow: none !important; }
+.tab-btn.active, [class*="theme-"] .tab-btn.active { background: linear-gradient(120deg, #1e3a5f, #5b5f95) !important; color: #fff !important; }
+.tab-btn.active * { color: #fff !important; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { border-radius: 10px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #3b6ea8; outline-offset: 1px; }
+.as-chip { background: #eef2f7; color: #1e3a5f; }
+.as-scroll { border-color: #e2e8f0; border-radius: 12px; }
+.as-table th, .as-table td { border-bottom-color: #eef2f7; }
+button { transition: background-color .15s ease, border-color .15s ease, filter .15s ease; }
+button:not(:disabled):hover { filter: brightness(1.05); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* a thin colour ribbon and a gentle entrance for cards */
+.content-card, .stat-card, .pay-ok-card, .ot-card, .pt-students, .attend-graph-block { border-top: 3px solid var(--accent, #3d5a8a) !important; animation: fPop .35s ease-out both; }
+.modal .modal-box { border-top: 4px solid var(--accent, #6a5a92) !important; }
+.tab-btn:hover { translate: 0 -2px; }
+@keyframes fPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { #dash-hangul-mark { display: none !important; } }
+/* login corners: soft floral sprays, flush in all four corners */
+.dc-c, .dc-c.tl, .dc-c.tr, .dc-c.bl, .dc-c.br { display: block !important; position: absolute !important; width: 118px !important; height: 118px !important; margin: 0 !important; padding: 0 !important;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cstyle%3E.b%7Btransform-box%3Afill-box%3Btransform-origin%3Acenter%3Banimation%3Ain%20.9s%20cubic-bezier%28.3%2C1.3%2C.6%2C1%29%20both%7D.s%7Btransform-origin%3A0%200%3Banimation%3Asway%206s%20ease-in-out%201.6s%20infinite%7D.v%7Bfill%3Anone%3Bstroke-linecap%3Around%3Bstroke-dasharray%3A1%3Bstroke-dashoffset%3A1%3Banimation%3Adraw%201.6s%20ease%20forwards%7D%40keyframes%20in%7Bfrom%7Bopacity%3A0%3Btransform%3Ascale%28.2%29%20rotate%28-40deg%29%7Dto%7Bopacity%3A1%3Btransform%3Anone%7D%7D%40keyframes%20sway%7B0%25%2C100%25%7Btransform%3Arotate%280%29%7D50%25%7Btransform%3Arotate%282.2deg%29%7D%7D%40keyframes%20draw%7Bto%7Bstroke-dashoffset%3A0%7D%7D%40media%28prefers-reduced-motion%3Areduce%29%7B.b%2C.s%2C.v%7Banimation%3Anone%3Bstroke-dashoffset%3A0%7D%7D%3C%2Fstyle%3E%3Cg%20class%3D%27s%27%3E%3Cpath%20class%3D%27v%27%20pathLength%3D%271%27%20d%3D%27M4%204Q30%206%2052%2010T94%206%27%20stroke%3D%27%23b08d57%27%20stroke-width%3D%271.1%27%2F%3E%3Cpath%20class%3D%27v%27%20pathLength%3D%271%27%20d%3D%27M4%204Q6%2030%2010%2052T6%2092%27%20stroke%3D%27%23b08d57%27%20stroke-width%3D%271.1%27%2F%3E%3Cg%20transform%3D%27translate%2830%208%29%20rotate%2812%29%20scale%281%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.3s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%237fa58c%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2852%2010%29%20rotate%28-18%29%20scale%280.9%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.5s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%23a3bfa8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2870%209%29%20rotate%2820%29%20scale%280.75%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.7s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%237fa58c%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%288%2030%29%20rotate%2878%29%20scale%281%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.35s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%237fa58c%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2810%2052%29%20rotate%28108%29%20scale%280.9%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.55s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%23a3bfa8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%288%2070%29%20rotate%2870%29%20scale%280.75%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.75s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%237fa58c%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2822%2022%29%20rotate%2835%29%20scale%281.1%29%27%3E%3Cpath%20class%3D%27b%27%20style%3D%27animation-delay%3A0.25s%27%20d%3D%27M0%200Q8%20-8%2020%200Q8%208%200%200Z%27%20fill%3D%27%235f8a72%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2817%2017%29%27%3E%3Cg%20class%3D%27b%27%20style%3D%27animation-delay%3A0.1s%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-9.3%27%20rx%3D%276.3%27%20ry%3D%279.3%27%20fill%3D%27%23c9657a%27%20transform%3D%27rotate%280%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-9.3%27%20rx%3D%276.3%27%20ry%3D%279.3%27%20fill%3D%27%23c9657a%27%20transform%3D%27rotate%2872%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-9.3%27%20rx%3D%276.3%27%20ry%3D%279.3%27%20fill%3D%27%23c9657a%27%20transform%3D%27rotate%28144%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-9.3%27%20rx%3D%276.3%27%20ry%3D%279.3%27%20fill%3D%27%23c9657a%27%20transform%3D%27rotate%28216%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-9.3%27%20rx%3D%276.3%27%20ry%3D%279.3%27%20fill%3D%27%23c9657a%27%20transform%3D%27rotate%28288%29%27%2F%3E%3Ccircle%20r%3D%274.2%27%20fill%3D%27%23e6b450%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2841%2013%29%27%3E%3Cg%20class%3D%27b%27%20style%3D%27animation-delay%3A0.45s%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%238e86c4%27%20transform%3D%27rotate%280%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%238e86c4%27%20transform%3D%27rotate%2872%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%238e86c4%27%20transform%3D%27rotate%28144%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%238e86c4%27%20transform%3D%27rotate%28216%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%238e86c4%27%20transform%3D%27rotate%28288%29%27%2F%3E%3Ccircle%20r%3D%272.7%27%20fill%3D%27%23f3d98b%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2813%2041%29%27%3E%3Cg%20class%3D%27b%27%20style%3D%27animation-delay%3A0.55s%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%23e59a7a%27%20transform%3D%27rotate%280%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%23e59a7a%27%20transform%3D%27rotate%2872%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%23e59a7a%27%20transform%3D%27rotate%28144%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%23e59a7a%27%20transform%3D%27rotate%28216%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-5.9%27%20rx%3D%274.0%27%20ry%3D%275.9%27%20fill%3D%27%23e59a7a%27%20transform%3D%27rotate%28288%29%27%2F%3E%3Ccircle%20r%3D%272.7%27%20fill%3D%27%23fbe7b0%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2862%207%29%27%3E%3Cg%20class%3D%27b%27%20style%3D%27animation-delay%3A0.8s%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%23d98fa3%27%20transform%3D%27rotate%280%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%23d98fa3%27%20transform%3D%27rotate%2872%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%23d98fa3%27%20transform%3D%27rotate%28144%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%23d98fa3%27%20transform%3D%27rotate%28216%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%23d98fa3%27%20transform%3D%27rotate%28288%29%27%2F%3E%3Ccircle%20r%3D%271.5%27%20fill%3D%27%23fbe7b0%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%287%2063%29%27%3E%3Cg%20class%3D%27b%27%20style%3D%27animation-delay%3A0.9s%27%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%239db4d8%27%20transform%3D%27rotate%280%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%239db4d8%27%20transform%3D%27rotate%2872%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%239db4d8%27%20transform%3D%27rotate%28144%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%239db4d8%27%20transform%3D%27rotate%28216%29%27%2F%3E%3Cellipse%20cx%3D%270%27%20cy%3D%27-3.4%27%20rx%3D%272.3%27%20ry%3D%273.4%27%20fill%3D%27%239db4d8%27%20transform%3D%27rotate%28288%29%27%2F%3E%3Ccircle%20r%3D%271.5%27%20fill%3D%27%23f3d98b%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23b08d57%27%3E%3Ccircle%20class%3D%27b%27%20style%3D%27animation-delay%3A1s%27%20cx%3D%2782%27%20cy%3D%279%27%20r%3D%271.8%27%2F%3E%3Ccircle%20class%3D%27b%27%20style%3D%27animation-delay%3A1.1s%27%20cx%3D%279%27%20cy%3D%2783%27%20r%3D%271.8%27%2F%3E%3Ccircle%20class%3D%27b%27%20style%3D%27animation-delay%3A1.2s%27%20cx%3D%2733%27%20cy%3D%2732%27%20r%3D%271.8%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat center / contain !important; border: 0 !important; box-shadow: none !important; filter: none !important; opacity: 1 !important; animation: none !important; pointer-events: none; transform-origin: 50% 50% !important; }
+.dc-c::before, .dc-c::after { display: none !important; }
+.dc-c > * { display: none !important; }
+.dc-c.tl { top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; transform: none !important; }
+.dc-c.tr { top: 0 !important; right: 0 !important; left: auto !important; bottom: auto !important; transform: scaleX(-1) !important; }
+.dc-c.bl { bottom: 0 !important; left: 0 !important; right: auto !important; top: auto !important; transform: scaleY(-1) !important; }
+.dc-c.br { bottom: 0 !important; right: 0 !important; left: auto !important; top: auto !important; transform: scale(-1) !important; }
+@media (max-width: 420px) { .dc-c, .dc-c.tl, .dc-c.tr, .dc-c.bl, .dc-c.br { width: 92px !important; height: 92px !important; } }
+</style>
 </head>
 <body>
     <div class="bg-stage" aria-hidden="true">
@@ -11997,6 +12087,13 @@
                     <label class="sched-label" for="pt-calc-weeks"></label>
                     <input type="number" id="pt-calc-weeks" class="sched-text" min="1" step="1" value="4">
                 </div>
+            </div>
+            <div class="pt-extra">
+                <label class="sched-label" for="pt-calc-place" id="pt-place-label"></label>
+                <select id="pt-calc-place" class="sched-select"></select>
+                <p class="sched-label" id="pt-stu-label"></p>
+                <div id="pt-calc-students" class="pt-stu-ticks"></div>
+                <button type="button" class="soft-btn ghost" id="pt-calc-repeat"></button>
             </div>
             <div class="pt-calc-preview" id="pt-calc-preview"></div>
             <p id="pt-calc-msg" class="text-xs text-rose-600 text-center mt-2 mb-0"></p>
@@ -14503,7 +14600,7 @@
                 reject: '반려',
                 comment: '코멘트 (선택)',
                 otPay: 'OT 수당',
-                otRate: '시간당 ฿300 (19:00–22:00)',
+                otRate: '학원 ฿300 · 온라인 ฿200 / 시간',
                 otHours: '인정 시간',
                 otTotal: '합계',
                 baht: '฿',
@@ -14913,8 +15010,8 @@
                 ptBack: '뒤로',
                 tabPtCalc: '파트타임 비용',
                 ptCalcTitle: '파트타임 선생님 비용 계산',
-                ptCalcHint: '시급 ฿300 · 시간×주×300으로 계산·월별 저장',
-                ptCalcChipRate: '시급 ฿300',
+                ptCalcHint: '학원 ฿300 · 온라인 ฿200 · 시간×주×시급으로 계산·월별 저장',
+                ptCalcChipRate: '학원 ฿300 · 온라인 ฿200',
                 ptCalcChipFormula: '시간×주×300',
                 ptCalcChipLookback: '이 페이지는 해당 기간을 다룹니다',
                 ptHistory: '수업 기록',
@@ -14924,7 +15021,7 @@
                 ptWeeks: '주 수',
                 ptSessionTime: '시간대',
                 ptTotalHours: '총 시간',
-                ptFormula: '공식: 시간 × 주 × ฿300',
+                ptFormula: '공식: 시간 × 주 × ฿300/200',
                 ptRateFixed: '시급 고정 ฿300',
                 ptCalcTotal: '이달 합계',
                 ptCalcExpenseTotal: '수업 및 파트타임 비용',
@@ -14937,7 +15034,7 @@
                 ptLookback: '해당 기간만 입력할 수 있습니다',
                 ptViewOnly: '조회 전용',
                 ptSelfTab: '이달 수입 요약',
-                ptSelfHint: '이번 달 근무일·시간을 등록 · 시급 ฿300 · 중앙 시간표에 반영 · 프로필 이름 저장 시 상단 이름도 바로 바뀝니다',
+                ptSelfHint: '이번 달 근무일·시간을 등록 · 학원 ฿300 · 온라인 ฿200 · 중앙 시간표에 반영 · 프로필 이름 저장 시 상단 이름도 바로 바뀝니다',
                 ptSelfProfile: '내 프로필',
                 ptSelfName: '표시 이름',
                 ptSelfWorkFrom: '근무 시작 요일',
@@ -14946,7 +15043,7 @@
                 ptSelfProfileSaved: '프로필을 저장했습니다',
                 ptSelfNeedName: '이름을 입력해 주세요',
                 ptDaysCount: '일수',
-                ptSelfFormula: '공식: 시간 × ฿300',
+                ptSelfFormula: '공식: 시간 × ฿300/200',
                 ptSelfAddDay: '근무일 등록',
             },
             th: {
@@ -15481,7 +15578,7 @@
                 reject: 'ไม่อนุมัติ',
                 comment: 'คอมเมนต์ (ไม่บังคับ)',
                 otPay: 'ค่า OT',
-                otRate: 'ชั่วโมงละ ฿300 (หลัง 19:00–22:00)',
+                otRate: 'สถาบัน ฿300 · ออนไลน์ ฿200 /ชม.',
                 otHours: 'ชม. ที่นับ',
                 otTotal: 'รวม',
                 baht: '฿',
@@ -15891,8 +15988,8 @@
                 ptBack: 'ย้อนกลับ',
                 tabPtCalc: 'คำนวณพาร์ตไทม์',
                 ptCalcTitle: 'คำนวณค่าใช้จ่ายคุณครูสอนพาร์ตไทม์',
-                ptCalcHint: 'อัตรา ฿300/ชม. · คำนวณ ชม.×สัปดาห์×300 แล้วบันทึกรายเดือน',
-                ptCalcChipRate: 'อัตรา ฿300/ชม.',
+                ptCalcHint: 'อัตรา ฿300 / ออนไลน์ ฿200 · คำนวณ ชม.×สัปดาห์×เรท แล้วบันทึกรายเดือน',
+                ptCalcChipRate: 'สถาบัน ฿300 · ออนไลน์ ฿200',
                 ptCalcChipFormula: 'ชม.×สัปดาห์×300',
                 ptCalcChipLookback: 'หน้านี้ครอบคลุมช่วงเวลานี้',
                 ptHistory: 'ประวัติการสอน',
@@ -15902,7 +15999,7 @@
                 ptWeeks: 'จำนวนสัปดาห์',
                 ptSessionTime: 'เวลาสอน',
                 ptTotalHours: 'ชม.รวม',
-                ptFormula: 'สูตร: ชม. × สัปดาห์ × ฿300',
+                ptFormula: 'สูตร: ชม. × สัปดาห์ × ฿300/200',
                 ptRateFixed: 'เรทคงที่ ฿300/ชม.',
                 ptCalcTotal: 'รวมเดือนนี้',
                 ptCalcExpenseTotal: 'ค่าใช้จ่ายสำหรับการสอนและค่า Part-time',
@@ -15915,7 +16012,7 @@
                 ptLookback: 'เลือกได้เฉพาะช่วงที่รองรับ',
                 ptViewOnly: 'ดูอย่างเดียว',
                 ptSelfTab: 'สรุปรายได้ เดือนนี้',
-                ptSelfHint: 'ลงทะเบียนวัน/เวลาสอนเดือนนี้ · ฿300/ชม. · อัปเดตตารางกลางแบบเรียลไทม์',
+                ptSelfHint: 'ลงทะเบียนวัน/เวลาสอนเดือนนี้ · ฿300 / ออนไลน์ ฿200 · อัปเดตตารางกลางแบบเรียลไทม์',
                 ptSelfProfile: 'โปรไฟล์ของฉัน',
                 ptSelfName: 'ชื่อโปรไฟล์',
                 ptSelfWorkFrom: 'ทำงานตั้งแต่วัน',
@@ -15924,7 +16021,7 @@
                 ptSelfProfileSaved: 'บันทึกโปรไฟล์แล้ว',
                 ptSelfNeedName: 'กรุณาใส่ชื่อ',
                 ptDaysCount: 'จำนวนวัน',
-                ptSelfFormula: 'สูตร: ชม. × ฿300',
+                ptSelfFormula: 'สูตร: ชม. × ฿300/200',
                 ptSelfAddDay: 'ลงทะเบียนวันทำงาน',
             },
             en: {
@@ -16459,7 +16556,7 @@
                 reject: 'Reject',
                 comment: 'Comment (optional)',
                 otPay: 'OT pay',
-                otRate: '฿300/hr (19:00–22:00 only)',
+                otRate: 'On-site ฿300 · Online ฿200 /hr',
                 otHours: 'Paid hours',
                 otTotal: 'Total',
                 baht: '฿',
@@ -16869,8 +16966,8 @@
                 ptBack: 'Back',
                 tabPtCalc: 'PT expense',
                 ptCalcTitle: 'Part-time teacher expense calculator',
-                ptCalcHint: '฿300/hr · hours × weeks × 300, saved by month',
-                ptCalcChipRate: '฿300/hr',
+                ptCalcHint: '฿300 on-site · ฿200 online · hours × weeks × rate, saved by month',
+                ptCalcChipRate: 'On-site ฿300 · Online ฿200',
                 ptCalcChipFormula: 'hr × wk × 300',
                 ptCalcChipLookback: 'This page covers this period',
                 ptHistory: 'Teaching history',
@@ -16880,7 +16977,7 @@
                 ptWeeks: 'Weeks',
                 ptSessionTime: 'Session time',
                 ptTotalHours: 'Total hours',
-                ptFormula: 'Formula: hours × weeks × ฿300',
+                ptFormula: 'Formula: hours × weeks × ฿300/200',
                 ptRateFixed: 'Fixed rate ฿300/hr',
                 ptCalcTotal: 'Month total',
                 ptCalcExpenseTotal: 'Teaching & part-time expenses',
@@ -16893,7 +16990,7 @@
                 ptLookback: 'Only the supported period can be entered',
                 ptViewOnly: 'View only',
                 ptSelfTab: 'This month income',
-                ptSelfHint: 'Register teaching days & times · ฿300/hr · syncs to central schedule',
+                ptSelfHint: 'Register teaching days & times · ฿300 on-site · ฿200 online · syncs to central schedule',
                 ptSelfProfile: 'My profile',
                 ptSelfName: 'Profile name',
                 ptSelfWorkFrom: 'Work from',
@@ -16902,7 +16999,7 @@
                 ptSelfProfileSaved: 'Profile saved',
                 ptSelfNeedName: 'Please enter a name',
                 ptDaysCount: 'Days',
-                ptSelfFormula: 'Formula: hours × ฿300',
+                ptSelfFormula: 'Formula: hours × ฿300/200',
                 ptSelfAddDay: 'Register work day',
             }
         };
@@ -17227,22 +17324,25 @@
             '2000': {
                 ...account('taehyun', 'A', '태현 선생님', 'Teacher Taehyun', 'คุณครูแทฮยอน', 'teacher', 'theme-teacher-a', '2025-12-01', 2),
                 classes: WEEKLY_CLASSES.taehyun,
-                workDaysNote: 'Wed–Sun',
-                workDaysNoteKo: '수–일',
-                workDaysNoteTh: 'พุธ–อาทิตย์',
-                workDaysNoteEn: 'Wed–Sun'
+                workDayKeys: ['fri', 'sat', 'sun', 'mon', 'tue'],
+                workDaysNote: 'Fri–Tue',
+                workDaysNoteKo: '금–화',
+                workDaysNoteTh: 'ศุกร์–อังคาร',
+                workDaysNoteEn: 'Fri–Tue'
             },
             '5678': {
                 ...account('eunha', 'B', '은나 선생님', 'Teacher Eunna', 'คุณครูอึนนา', 'teacher', 'theme-teacher-b', '2026-01-01', 0),
                 classes: WEEKLY_CLASSES.eunha,
-                workDaysNote: 'Mon Tue Fri + weekend',
-                workDaysNoteKo: '월·화·금 + 주말',
-                workDaysNoteTh: 'จ·อ·ศ + เสาร์-อาทิตย์',
-                workDaysNoteEn: 'Mon Tue Fri + weekend'
+                workDayKeys: ['fri', 'sat', 'sun', 'mon', 'tue'],
+                workDaysNote: 'Fri–Tue',
+                workDaysNoteKo: '금–화',
+                workDaysNoteTh: 'ศุกร์–อังคาร',
+                workDaysNoteEn: 'Fri–Tue'
             },
             '9900': {
                 ...account('sua', 'C', '수아 선생님', 'Teacher Sua', 'คุณครูซูอา', 'teacher', 'theme-teacher-c', '2026-02-25', 1),
                 classes: WEEKLY_CLASSES.sua,
+                workDayKeys: ['wed', 'thu', 'fri', 'sat', 'sun'],
                 workDaysNote: 'Wed–Sun',
                 workDaysNoteKo: '수–일',
                 workDaysNoteTh: 'พุธ–อาทิตย์',
@@ -17251,15 +17351,15 @@
             '9999': {
                 ...account('director', 'HEAD', '원장님', 'Director', 'ผู้อำนวยการ', 'director', 'theme-director', '2020-06-01', 4),
                 overviewTeachers: [
-                    { name: '태현', status: '수–일', note: 'Group / TOPIK / Online' },
-                    { name: '은나', status: '월·화·금+주말', note: '1:1 / Online Group' },
+                    { name: '태현', status: '금–화', note: 'Group / TOPIK / Online' },
+                    { name: '은나', status: '금–화', note: '1:1 / Online Group' },
                     { name: '수아', status: '수–일', note: '1:1 / Kids / Group' },
-                    { name: '파트타임', status: '월·화', note: '18:00–22:00 방 1 · editable' }
+                    { name: '솔', status: '월·화', note: '18:00–22:00 방 1 · editable' }
                 ]
             },
             // บัญชี 1 (passcode 0000) → part-time teacher (was accounting). Login unchanged.
             '0000': {
-                ...account('parttime', 'PT', '파트타임 선생님', 'Teacher Part-time', 'คุณครูพาร์ตไทม์', 'teacher', 'theme-teacher-d', '2026-09-01', 0),
+                ...account('parttime', 'PT', '솔 선생님', 'Teacher Sol', 'คุณครูโซล', 'teacher', 'theme-teacher-d', '2026-09-01', 0),
                 classes: WEEKLY_CLASSES.parttime,
                 workDaysNote: 'Mon Tue',
                 workDaysNoteKo: '월·화',
@@ -17361,6 +17461,7 @@
         const OT_END_MIN = 22 * 60;
 
         function defaultOrders() {
+            return []; // no built-in notices; only what the director actually sends
             return [];
         }
         function workshop6HeadOrder() {
@@ -17432,7 +17533,7 @@
         function loadHeadOrders() {
             try {
                 const raw = JSON.parse(localStorage.getItem(ORDERS_STORE) || 'null');
-                if (Array.isArray(raw)) return raw;
+                if (Array.isArray(raw)) return raw.filter((o) => !o || (o.id !== 'o-test-sua-20260920' && o.id !== 'o-workshop-6-20260925')); // old sample notices
             } catch (_) {}
             const d = defaultOrders();
             localStorage.setItem(ORDERS_STORE, JSON.stringify(d));
@@ -19825,9 +19926,9 @@
             if (live) return { ...live, id: 'parttime', role: 'teacher' };
             return {
                 id: 'parttime',
-                nameKo: '파트타임 선생님',
-                nameEn: 'Teacher Part-time',
-                nameTh: 'คุณครูพาร์ตไทม์',
+                nameKo: '솔 선생님',
+                nameEn: 'Teacher Sol',
+                nameTh: 'คุณครูโซล',
                 role: 'teacher',
                 classes: WEEKLY_CLASSES.parttime
             };
@@ -20263,8 +20364,8 @@
             if (!(e > s)) return 0;
             return Math.round(((e - s) / 60) * 100) / 100;
         }
-        function otPayBaht(start, end) {
-            return Math.round(otPaidHours(start, end) * OT_RATE);
+        function otPayBaht(start, end, rate) {
+            return Math.round(otPaidHours(start, end) * (Number(rate) || OT_RATE));
         }
         function otLookbackMonthKeys(n = OT_LOOKBACK_MONTHS, fromDate = new Date()) {
             const out = [];
@@ -20356,7 +20457,7 @@
             return !!(user && (user.role === 'director' || user.role === 'admin'));
         }
         function isOtEligibleTeacher(id) {
-            return id === 'taehyun' || id === 'eunha' || id === 'sua';
+            return id === 'taehyun' || id === 'eunha' || id === 'sua' || id === 'saeroi';
         }
         function isPartTimeTeacher(uOrId) {
             const id = (uOrId && typeof uOrId === 'object') ? uOrId.id : uOrId;
@@ -20413,7 +20514,7 @@
                 .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.start).localeCompare(String(b.start)));
         }
         function otMonthPaySum(list) {
-            return (list || []).reduce((s, o) => s + otPayBaht(o.start, o.end), 0);
+            return (list || []).reduce((s, o) => s + otPayBaht(o.start, o.end, o.rate), 0);
         }
         function otMonthHoursSum(list) {
             return (list || []).reduce((s, o) => s + otPaidHours(o.start, o.end), 0);
@@ -21016,7 +21117,7 @@
             taehyun: { ko: '태현 선생님', en: 'Teacher Taehyun', th: 'คุณครูแทฮยอน' },
             eunha: { ko: '은나 선생님', en: 'Teacher Eunna', th: 'คุณครูอึนนา' },
             sua: { ko: '수아 선생님', en: 'Teacher Sua', th: 'คุณครูซูอา' },
-            parttime: { ko: '파트타임 선생님', en: 'Teacher Part-time', th: 'คุณครูพาร์ตไทม์' }
+            parttime: { ko: '솔 선생님', en: 'Teacher Sol', th: 'คุณครูโซล' }
         };
         const PT_DEFAULT_NAMES = TEACHER_DISPLAY.parttime;
         function partTimeDefaultDisplayName(forLang = lang) {
@@ -22356,6 +22457,8 @@
                 teachers,
                 sessions,
                 records,
+                students: mergePortalListById(local.students || [], remoteN.students || []),
+                deleted: { ...remoteN.deleted, ...local.deleted },
                 updatedAt: remoteAt && remoteAt > localAt ? remoteAt : (localAt || remoteAt || new Date().toISOString())
             });
             return { data: next, changed: JSON.stringify(local) !== JSON.stringify(next) };
@@ -23505,9 +23608,49 @@
             return { bars, workedDays };
         }
         function attendGraphStaff() {
-            const teas = teacherAccounts();
-            const dir = resolveAccountById('director');
-            return dir ? [...teas, dir] : teas;
+            // the director checks teachers, not themselves
+            return teacherAccounts();
+        }
+        function isRecordedAttendDay(dateKey) {
+            const day = getAttendanceDay(dateKey);
+            return day.done || Object.values(day.present).some(Boolean);
+        }
+        /** Percent summary: rate per teacher, per weekday, and who came on which day. */
+        function attendSummaryHtml(staff, months) {
+            const L = (ko, th, en) => (lang === 'th' ? th : lang === 'en' ? en : ko);
+            const days = L(['월', '화', '수', '목', '금', '토', '일'], ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'], ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']);
+            const today = new Date();
+            const keys = [];
+            for (let d = new Date(today.getFullYear(), today.getMonth() - (months - 1), 1); dateKeyFromDate(d) <= todayKey(); d.setDate(d.getDate() + 1)) {
+                const key = dateKeyFromDate(d);
+                if (isRecordedAttendDay(key)) keys.push({ key, wd: (d.getDay() + 6) % 7, date: new Date(d) });
+            }
+            const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '–');
+            let allA = 0, allE = 0;
+            const rows = staff.map((p, i) => {
+                const c = teacherColor(p, i);
+                const by = days.map(() => [0, 0]);
+                keys.forEach(({ key, wd, date }) => {
+                    if (!isWorkDayForUser(p, date) || holidaysOnDate(key).length) return;
+                    by[wd][1]++;
+                    if (isAttended(p.id, key)) by[wd][0]++;
+                });
+                const a = by.reduce((n, x) => n + x[0], 0);
+                const e = by.reduce((n, x) => n + x[1], 0);
+                allA += a; allE += e;
+                return `<tr><th style="color:${c.accent}">${displayName(p)}</th><td class="as-total">${pct(a, e)}<small>${a}/${e}</small></td>${by.map((x) => `<td>${pct(x[0], x[1])}</td>`).join('')}</tr>`;
+            }).join('');
+            const log = keys.slice(-14).reverse().map(({ key, wd }) => {
+                const who = staff.filter((p) => isAttended(p.id, key)).map((p) => `<span class="as-chip">${displayName(p)}</span>`).join('');
+                return `<div class="as-day"><b>${key.slice(5).replace('-', '/')} (${days[wd]})</b><div>${who || '<span class="as-none">–</span>'}</div></div>`;
+            }).join('');
+            const empty = L('아직 저장된 출근 체크가 없습니다', 'ยังไม่มีการบันทึกเช็คชื่อ', 'No attendance saved yet');
+            return `<div class="as-wrap">
+                <div class="as-overall"><span>${L('전체 출근률', 'อัตราเข้างานรวม', 'Overall attendance')}</span><strong>${pct(allA, allE)}</strong></div>
+                <div class="as-scroll"><table class="as-table"><thead><tr><th></th><th>${L('합계', 'รวม', 'Total')}</th>${days.map((d) => `<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+                <p class="admin-label">${L('날짜별 출근자', 'ใครมาทำงานวันไหน', 'Who came, by day')}</p>
+                ${log || `<p class="empty-note">${empty}</p>`}
+            </div>`;
         }
         function attendRangeStats(userId, months) {
             const u = resolveAccountById(userId) || { id: userId };
@@ -23521,6 +23664,7 @@
                 if (key > todayK) break;
                 if (!isWorkDayForUser(u, new Date(d.getFullYear(), d.getMonth(), d.getDate()))) continue;
                 if (holidaysOnDate(key).length) continue;
+                if (!isRecordedAttendDay(key)) continue;
                 expected++;
                 if (isAttended(userId, key)) attended++;
             }
@@ -23545,6 +23689,7 @@
                         if (key > todayKey()) break;
                         if (!isWorkDayForUser(u, d)) continue;
                         if (holidaysOnDate(key).length) continue;
+                        if (!isRecordedAttendDay(key)) continue;
                         expected++;
                         if (isAttended(userId, key)) attended++;
                     }
@@ -23563,6 +23708,7 @@
                         const dd = new Date(d.getFullYear(), d.getMonth(), day);
                         if (!isWorkDayForUser(u, dd)) continue;
                         if (holidaysOnDate(key).length) continue;
+                        if (!isRecordedAttendDay(key)) continue;
                         expected++;
                         if (isAttended(userId, key)) attended++;
                     }
@@ -25272,8 +25418,88 @@
                 });
             });
         }
+        const PT_ONLINE_RATE = 200;
+        function ptL(ko, th, en) { return lang === 'th' ? th : lang === 'en' ? en : ko; }
+        function ptPlaceRate() { return document.getElementById('pt-calc-place')?.value === 'online' ? PT_ONLINE_RATE : PT_RATE; }
+        function ptStudentList() {
+            return (loadPartTime().students || []).filter((s) => !s.removed);
+        }
+        function ptAddStudent(name) {
+            const clean = String(name || '').trim().slice(0, 60);
+            if (!clean) return '';
+            const data = loadPartTime();
+            const same = (data.students || []).find((s) => !s.removed && s.name.toLowerCase() === clean.toLowerCase());
+            if (same) return same.id;
+            const at = new Date().toISOString();
+            const id = 'PS' + Date.now();
+            data.students = [...(data.students || []), { id, name: clean, createdAt: at, updatedAt: at }];
+            savePartTime(data);
+            return id;
+        }
+        function ptFillExtras(existing) {
+            const box = document.getElementById('pt-calc-students');
+            const place = document.getElementById('pt-calc-place');
+            if (!box || !place) return;
+            document.getElementById('pt-place-label').textContent = ptL('수업 방식', 'รูปแบบการสอน', 'Class type');
+            document.getElementById('pt-stu-label').textContent = ptL('출석한 학생', 'นักเรียนที่มาเรียน', 'Students present');
+            place.innerHTML = `<option value="site">${ptL('학원 수업', 'สอนที่สถาบัน', 'At school')} · ฿${PT_RATE}</option><option value="online">${ptL('온라인 수업', 'สอนออนไลน์', 'Online')} · ฿${PT_ONLINE_RATE}</option>`;
+            place.value = existing?.place === 'online' ? 'online' : 'site';
+            const draw = (ticked) => {
+                const list = ptStudentList();
+                box.textContent = list.length ? '' : ptL('아래 "내 학생"에서 이름을 먼저 추가하세요', 'เพิ่มชื่อนักเรียนที่ช่อง "นักเรียนของฉัน" ก่อน', 'Add names under "My students" first');
+                list.forEach((s) => {
+                    const lab = document.createElement('label');
+                    lab.className = 'pt-tick';
+                    const c = document.createElement('input');
+                    c.type = 'checkbox';
+                    c.value = s.id;
+                    c.checked = ticked.includes(s.id);
+                    lab.append(c, document.createTextNode(' ' + s.name));
+                    box.appendChild(lab);
+                });
+            };
+            draw(existing?.students || []);
+            const again = document.getElementById('pt-calc-repeat');
+            const last = (loadPartTime().records || []).filter((r) => r.teacherId === 'parttime').sort((a, b) => String(a.date).localeCompare(String(b.date))).pop();
+            again.textContent = ptL('지난 수업과 똑같이', 'ใช้แบบครั้งล่าสุด', 'Same as last class');
+            again.hidden = !!existing || !last;
+            again.onclick = () => {
+                document.getElementById('pt-calc-start').value = last.start;
+                document.getElementById('pt-calc-end').value = last.end;
+                document.getElementById('pt-calc-hours').value = '';
+                place.value = last.place === 'online' ? 'online' : 'site';
+                draw(last.students || []);
+                place.dispatchEvent(new Event('change'));
+            };
+        }
+        function ptStudentsHtml(records, canEdit, esc) {
+            const list = ptStudentList();
+            const total = records.length;
+            const rows = list.map((s) => {
+                const n = records.filter((r) => (r.students || []).includes(s.id)).length;
+                return `<tr><td>${esc(s.name)}</td><td>${n}/${total}</td><td>${total ? Math.round((n / total) * 100) : 0}%</td><td>${canEdit ? `<button type="button" class="sched-del" data-pt-stu-del="${esc(s.id)}">×</button>` : ''}</td></tr>`;
+            }).join('');
+            return `<div class="pt-students">
+                <h4>${ptL('내 학생', 'นักเรียนของฉัน', 'My students')} · ${ptL('총', 'ทั้งหมด', 'total')} ${list.length}${ptL('명', ' คน', '')}</h4>
+                ${canEdit ? `<div class="pt-stu-add"><input type="text" class="sched-text" maxlength="60" placeholder="${ptL('학생 이름', 'ชื่อนักเรียน', 'Student name')}"><button type="button" class="soft-btn">${ptL('추가', 'เพิ่ม', 'Add')}</button></div>` : ''}
+                ${list.length ? `<table class="as-table"><thead><tr><th>${ptL('이름', 'ชื่อ', 'Name')}</th><th>${ptL('이번 달 출석', 'มาเรียนเดือนนี้', 'This month')}</th><th>%</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+            </div>`;
+        }
+        function ptBindStudents(app, redraw) {
+            const input = app.querySelector('.pt-stu-add input');
+            const add = () => { if (ptAddStudent(input.value)) redraw(); };
+            app.querySelector('.pt-stu-add button')?.addEventListener('click', add);
+            input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
+            app.querySelectorAll('[data-pt-stu-del]').forEach((btn) => btn.addEventListener('click', () => {
+                const data = loadPartTime();
+                // keep the row, so past classes still count and other devices do not bring it back
+                data.students = (data.students || []).map((s) => (s.id === btn.dataset.ptStuDel ? { ...s, removed: true, updatedAt: new Date().toISOString() } : s));
+                savePartTime(data);
+                redraw();
+            }));
+        }
         function defaultPartTime() {
-            return { teachers: [], sessions: [], records: [] };
+            return { teachers: [], sessions: [], records: [], students: [], deleted: {} };
         }
         function normalizePartTimeData(raw) {
             const base = raw && typeof raw === 'object' ? raw : {};
@@ -25281,6 +25507,8 @@
                 teachers: Array.isArray(base.teachers) ? base.teachers : [],
                 sessions: Array.isArray(base.sessions) ? base.sessions : [],
                 records: Array.isArray(base.records) ? base.records : [],
+                students: Array.isArray(base.students) ? base.students : [],
+                deleted: base.deleted && typeof base.deleted === 'object' ? base.deleted : {},
                 updatedAt: base.updatedAt || ''
             };
         }
@@ -25351,7 +25579,9 @@
             const next = normalizePartTimeData(data);
             const inWin = (ym) => ym >= PT_MIN_YM && ym <= PT_MAX_YM;
             next.sessions = (next.sessions || []).filter((s) => inWin(String(s.date || '').slice(0, 7)));
-            next.records = (next.records || []).filter((r) => inWin(String(r.date || r.month || '').slice(0, 7)));
+            next.records = (next.records || []).filter((r) => !next.deleted[r.id] && inWin(String(r.date || r.month || '').slice(0, 7)));
+            next.students = next.students.filter((s) => s && !next.deleted[s.id]);
+            next.sessions = next.sessions.filter((s) => !next.deleted[s.id]);
             return next;
         }
         function syncPartTimeSessionsFromRecords(data) {
@@ -25401,6 +25631,8 @@
                 teachers: pruned.teachers || [],
                 sessions: pruned.sessions || [],
                 records: pruned.records || [],
+                students: pruned.students || [],
+                deleted: pruned.deleted || {},
                 updatedAt: at
             }));
             try { localStorage.setItem(PT_STORE + ':tick', String(Date.now())); } catch (_) {}
@@ -25906,7 +26138,7 @@
                 localStorage.setItem(WORKSHOP6_SEED_KEY, '1');
             } catch (_) {}
         }
-        migrateSeedWorkshop6Order();
+        // migrateSeedWorkshop6Order(): old sample notice, no longer seeded
 
         // One-time: test head order for Teacher Sua only (v2 never wipes existing acks)
         const SUA_TEST_ORDER_SEED_KEY = 'hongik-sua-test-order-v2';
@@ -25956,7 +26188,7 @@
                 try { localStorage.setItem('hongik-sua-test-order-v1', '1'); } catch (_) {}
             } catch (_) {}
         }
-        migrateSeedSuaTestOrder();
+        // migrateSeedSuaTestOrder(): old sample notice, no longer seeded
         migrateOrderAcksFromLocalReads();
         try { purgeStaleHeadOrders({ syncRemote: true }); } catch (_) {}
         // Asia/Bangkok: wipe yesterday-and-older cancel / sched-alert noise for a fresh daily count
@@ -30393,6 +30625,7 @@
                             <button type="button" data-ag-m="3" class="${months === 3 ? 'on' : ''}">${t('attendPeriod3m')}</button>
                             <button type="button" data-ag-m="6" class="${months === 6 ? 'on' : ''}">${t('attendPeriod6m')}</button>
                         </div>
+                        ${attendSummaryHtml(staff, months)}
                         <div class="attend-graphs">${graphs}</div>`;
                     document.getElementById('attend-graph-back-btn')?.addEventListener('click', () => go({ view: 'list' }, 'attend-graph-slide-back'));
                     board.querySelectorAll('[data-ag-m]').forEach((btn) => {
@@ -30417,7 +30650,10 @@
                 const board = document.getElementById('ot-pay-board');
                 if (!board || !canViewAllOt(user)) return;
                 ensureAutoOtSynced();
-                const teachers = teacherAccounts().filter((tea) => isOtEligibleTeacher(tea.id));
+                // Overtime-only staff from the Over Time sheet; they have no portal login
+                const teachers = teacherAccounts().filter((tea) => isOtEligibleTeacher(tea.id)).concat([
+                    { id: 'saeroi', role: 'teacher', nameKo: '새로이 선생님', nameEn: 'Teacher Saeroi', nameTh: 'คุณครูแซรอยด์' }
+                ]);
                 if (!otPayNav.month) otPayNav.month = todayKey().slice(0, 7);
                 const ym = otPayNav.month;
                 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -30451,7 +30687,7 @@
                     const hrs = otMonthHoursSum(ots);
                     const rows = ots.length ? ots.map((o) => {
                         const h = otPaidHours(o.start, o.end);
-                        const pay = otPayBaht(o.start, o.end);
+                        const pay = otPayBaht(o.start, o.end, o.rate);
                         return `<div class="ot-pay-detail-card">
                             <div class="ot-d-title">${otSourceBadge(o)} ${esc(o.date)} · ${esc(o.start)}–${esc(o.end)}</div>
                             <div class="ot-d-meta">${esc(pickLangText(o, 'subject') || o.subject || '—')}</div>
@@ -30554,7 +30790,7 @@
                 const otPaySum = otMonthPaySum(otMonth);
                 const rows = otMonth.length ? otMonth.map((o) => {
                     const hrs = otPaidHours(o.start, o.end);
-                    const pay = otPayBaht(o.start, o.end);
+                    const pay = otPayBaht(o.start, o.end, o.rate);
                     const key = `${o.date}|${o.start}|${o.end}|${o.id || ''}`;
                     const canDel = !isSheetOt(o);
                     return `<div class="ot-card">
@@ -31180,6 +31416,7 @@
                     delBtn.hidden = !existing;
                 }
 
+                ptFillExtras(existing);
                 const syncPreview = () => {
                     const preview = document.getElementById('pt-calc-preview');
                     if (!preview) return;
@@ -31190,12 +31427,13 @@
                     const weeks = isSelf ? 1 : Math.max(1, Number(weeksEl?.value) || 1);
                     const h = Number(hours) > 0 ? Number(hours) : 0;
                     const totalH = Math.round(h * weeks * 100) / 100;
-                    const pay = Math.round(totalH * PT_RATE);
+                    const rate = ptPlaceRate();
+                    const pay = Math.round(totalH * rate);
                     preview.textContent = isSelf
-                        ? `${t('ptCalcExample')} ${h} × ฿${PT_RATE} = ฿${pay.toLocaleString()}`
-                        : `${t('ptCalcExample')} ${h} × ${weeks} × ฿${PT_RATE} = ฿${pay.toLocaleString()}`;
+                        ? `${t('ptCalcExample')} ${h} × ฿${rate} = ฿${pay.toLocaleString()}`
+                        : `${t('ptCalcExample')} ${h} × ${weeks} × ฿${rate} = ฿${pay.toLocaleString()}`;
                 };
-                ['pt-calc-start', 'pt-calc-end', 'pt-calc-hours', 'pt-calc-weeks'].forEach((id) => {
+                ['pt-calc-start', 'pt-calc-end', 'pt-calc-hours', 'pt-calc-weeks', 'pt-calc-place'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (!el || el.dataset.ptBound) return;
                     el.dataset.ptBound = '1';
@@ -31231,7 +31469,10 @@
                         if (!(hours > 0)) { if (msgEl) msgEl.textContent = t('ptHoursSession'); return; }
                         hours = Math.round(Number(hours) * 100) / 100;
                         const totalHours = Math.round(hours * weeks * 100) / 100;
-                        const totalBaht = Math.round(totalHours * PT_RATE);
+                        const rate = ptPlaceRate();
+                        const place = rate === PT_ONLINE_RATE ? 'online' : 'site';
+                        const students = [...document.querySelectorAll('#pt-calc-students input:checked')].map((c) => c.value);
+                        const totalBaht = Math.round(totalHours * rate);
                         const data = loadPartTime();
                         if (!Array.isArray(data.records)) data.records = [];
                         const editKey = ptNav.editId;
@@ -31252,7 +31493,7 @@
                                     ...data.records[idx],
                                     teacherName, teacherId: teacherId || data.records[idx].teacherId || '',
                                     date: dateV, start: start || '', end: end || '',
-                                    hours, weeks, totalHours, totalBaht, rate: PT_RATE,
+                                    hours, weeks, totalHours, totalBaht, rate, place, students,
                                     source: selfMode ? 'pt-self' : (data.records[idx].source || 'director'),
                                     updatedAt: nowIso, updatedBy: cur.id
                                 };
@@ -31262,7 +31503,7 @@
                                 id: 'PR' + Date.now(),
                                 teacherName, teacherId: teacherId || (selfMode ? 'parttime' : ''),
                                 date: dateV, start: start || '', end: end || '',
-                                hours, weeks, totalHours, totalBaht, rate: PT_RATE,
+                                hours, weeks, totalHours, totalBaht, rate, place, students,
                                 source: selfMode ? 'pt-self' : 'director',
                                 createdBy: cur.id, createdAt: nowIso, updatedAt: nowIso
                             });
@@ -31293,6 +31534,7 @@
                         if (!cur || !ptNav.editId) return;
                         const data = loadPartTime();
                         const doomed = (data.records || []).find((x) => x.id === ptNav.editId);
+                        data.deleted = { ...(data.deleted || {}), [ptNav.editId]: new Date().toISOString() };
                         data.records = (data.records || []).filter((x) => x.id !== ptNav.editId);
                         savePartTime(data);
                         try {
@@ -31418,7 +31660,7 @@
                 const daySet = new Set();
                 records.forEach((r) => {
                     const hrs = Number(r.totalHours) || (Number(r.hours) * Number(r.weeks || 1));
-                    const pay = Number(r.totalBaht) || Math.round(hrs * PT_RATE);
+                    const pay = Number(r.totalBaht) || Math.round(hrs * (r.rate || PT_RATE));
                     hrsSum += hrs;
                     paySum += pay;
                     if (r.date) daySet.add(String(r.date));
@@ -31426,7 +31668,7 @@
                 const daysSum = daySet.size;
                 const rows = records.length ? records.map((r) => {
                     const hrs = Number(r.totalHours) || (Number(r.hours) * Number(r.weeks || 1));
-                    const pay = Number(r.totalBaht) || Math.round(hrs * PT_RATE);
+                    const pay = Number(r.totalBaht) || Math.round(hrs * (r.rate || PT_RATE));
                     const timeLbl = (r.start && r.end) ? `${esc(r.start)}–${esc(r.end)}` : `${Number(r.hours) || 0}${t('ptHours')}`;
                     const actions = canEdit
                         ? `<button type="button" class="sched-edit-open" data-pt-edit="${esc(r.id)}">${t('editSchedule')}</button>
@@ -31435,7 +31677,7 @@
                     return `<tr data-pt-row="${esc(r.id)}">
                         <td>${esc(r.teacherName || '—')}</td>
                         <td>${esc(r.date || '—')}</td>
-                        <td>${timeLbl}</td>
+                        <td>${timeLbl}<br><small>${r.place === 'online' ? ptL('온라인', 'ออนไลน์', 'Online') : ptL('학원', 'สถาบัน', 'On-site')}${(r.students || []).length ? ` · ${r.students.length}` : ''}</small></td>
                         <td>${Number(r.hours) || 0}</td>
                         <td>${Number(r.weeks) || 1}</td>
                         <td>${hrs}</td>
@@ -31542,7 +31784,8 @@
 
                 mounts.forEach((app) => {
                     const useSelfSum = isSelf || app.id === 'pt-app-self';
-                    app.innerHTML = html + (useSelfSum ? sumHtmlSelf : sumHtmlDir);
+                    app.innerHTML = html + ptStudentsHtml(records, canEdit, esc) + (useSelfSum ? sumHtmlSelf : sumHtmlDir);
+                    ptBindStudents(app, () => renderPartTimeApp(user));
                     app.querySelectorAll('.pt-calc-month').forEach((sel) => {
                         sel.addEventListener('change', (e) => {
                             ptNav.month = e.target.value;
@@ -31563,6 +31806,7 @@
                         btn.addEventListener('click', () => {
                             const data = loadPartTime();
                             const doomed = (data.records || []).find((x) => x.id === btn.dataset.ptDel);
+                            data.deleted = { ...(data.deleted || {}), [btn.dataset.ptDel]: new Date().toISOString() };
                             data.records = (data.records || []).filter((x) => x.id !== btn.dataset.ptDel);
                             savePartTime(data);
                             try {
@@ -36084,7 +36328,7 @@
                 if (currentUser) maybeShowAlertPopups(currentUser);
                 if (id === 'orders' && currentUser && currentUser.role === 'director') {
                     try { patchDirectorOrderAckBadges(); } catch (_) {}
-                    ensureOrderResendCdTicker();
+                    ensureOrderResendCooldownTicker();
                     applyOrderResendCooldownUi(document);
                 }
             }
@@ -36278,6 +36522,9 @@
                     document.getElementById('sched-dayoff-confirm-modal')?.classList.remove('open');
                     return;
                 }
+                // never stack a notice on top of a form the person is filling in; it shows after they close it
+                const notices = ['order-modal', 'cancel-alert-modal', 'sched-alert-modal', 'cancel-ack-modal', 'leave-result-modal', 'leave-alert-modal', 'attend-modal'];
+                if ([...document.querySelectorAll('.modal.open')].some((m) => !notices.includes(m.id))) return;
                 // Director/admin: leave alert (รับทราบ) first — approve happens in inbox; requester notified only after decide
                 if (canManageLeaveInbox(user)) {
                     orderModal.classList.remove('open');
@@ -37977,5 +38224,6 @@
         } catch (_) {}
     })();
     </script>
+
 </body>
 </html>
